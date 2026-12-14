@@ -1,0 +1,3830 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="dark" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="theme-color" content="#070B12" id="meta-theme">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MISAKROOS · Servicios digitales</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root {
+  color-scheme: light;
+  --outer-bg: #EBECEF;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-alt: #F5F5F7;
+  --band-1: #F2F5FA;
+  --band-2: #FFFFFF;
+  --band-3: #F3F8F7;
+  --band-4: #F6F5FA;
+  --band-5: #F8F7F5;
+  --row-zebra: rgba(0, 0, 0, 0.018);
+  --row-hover: rgba(0, 113, 227, 0.045);
+  --nav-bg: rgba(245, 246, 250, 0.84);
+  --nav-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 246, 250, 0.78) 100%);
+  --dock-bg: rgba(255, 255, 255, 0.84);
+  --drawer-bg: rgba(255, 255, 255, 0.96);
+  --text: #1D1D1F;
+  --text-sec: #6E6E73;
+  --text-ter: #86868B;
+  --hairline: rgba(0, 0, 0, 0.08);
+  --hairline-strong: rgba(0, 0, 0, 0.16);
+  --blue: #0071E3;
+  --blue-hover: #0077ED;
+  --blue-soft: rgba(0, 113, 227, 0.10);
+  --green: #1D7F37;
+  --green-soft: rgba(29, 127, 55, 0.10);
+  --amber: #B25000;
+  --red: #D70015;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-float: 0 14px 38px rgba(0, 0, 0, 0.14), 0 2px 10px rgba(0, 0, 0, 0.06);
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --shell-max: 480px;
+}
+
+html.dark {
+  color-scheme: dark;
+  --outer-bg: #030407;
+  --bg: #000000;
+  --surface: #141416;
+  --surface-alt: #1C1C1E;
+  --band-1: #070B12;
+  --band-2: #090C12;
+  --band-3: #070E0D;
+  --band-4: #0B0A10;
+  --band-5: #0B0A09;
+  --row-zebra: rgba(255, 255, 255, 0.022);
+  --row-hover: rgba(41, 151, 255, 0.07);
+  --nav-bg: rgba(11, 14, 21, 0.82);
+  --nav-grad: linear-gradient(180deg, rgba(16, 21, 32, 0.90) 0%, rgba(11, 14, 21, 0.74) 100%);
+  --dock-bg: rgba(24, 26, 32, 0.84);
+  --drawer-bg: rgba(18, 19, 23, 0.96);
+  --text: #F5F5F7;
+  --text-sec: #98989D;
+  --text-ter: #6E6E73;
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.17);
+  --blue: #2997FF;
+  --blue-hover: #40A2FF;
+  --blue-soft: rgba(41, 151, 255, 0.15);
+  --green: #30D158;
+  --green-soft: rgba(48, 209, 88, 0.14);
+  --amber: #FF9F0A;
+  --red: #FF453A;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-float: 0 20px 48px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+html.wide-view {
+  --shell-max: 1040px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==================== BLOQUEO ESTRICTO DE SWAY HORIZONTAL (FIRST-MOBILE) ==================== */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--outer-bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.47059;
+  letter-spacing: -0.012em;
+  transition: background-color 0.28s var(--ease-apple), color 0.28s var(--ease-apple);
+}
+
+#app-shell {
+  position: relative;
+  width: 100%;
+  max-width: var(--shell-max);
+  min-height: 100dvh;
+  margin: 0 auto;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+  background: var(--bg);
+  padding-top: 52px;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 94px);
+  transition: max-width 0.36s var(--spring), background-color 0.28s var(--ease-apple);
+}
+
+@media (min-width: 520px) {
+  #app-shell {
+    border-left: 1px solid var(--hairline);
+    border-right: 1px solid var(--hairline);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.24);
+  }
+}
+
+#app-shell section,
+#app-shell header,
+#app-shell footer,
+#app-shell main,
+#app-shell article,
+#app-shell div {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.sf-display {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+  letter-spacing: -0.028em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== BANDAS TONALES Y DIVISORES CROMÁTICOS FINOS ==================== */
+.band-cartelera { background: var(--band-1); transition: background-color 0.28s var(--ease-apple); }
+.band-armador   { background: var(--band-2); transition: background-color 0.28s var(--ease-apple); }
+.band-tv        { background: var(--band-3); transition: background-color 0.28s var(--ease-apple); }
+.band-combos    { background: var(--band-4); transition: background-color 0.28s var(--ease-apple); }
+.band-trust     { background: var(--band-5); transition: background-color 0.28s var(--ease-apple); }
+
+.divider-blue-indigo {
+  height: 1px;
+  width: 100%;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(41, 151, 255, 0.44) 30%, rgba(99, 102, 241, 0.42) 70%, transparent 100%);
+}
+
+.divider-emerald-cyan {
+  height: 1px;
+  width: 100%;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(48, 209, 88, 0.42) 30%, rgba(34, 211, 238, 0.40) 70%, transparent 100%);
+}
+
+.divider-violet-blue {
+  height: 1px;
+  width: 100%;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.44) 30%, rgba(41, 151, 255, 0.42) 70%, transparent 100%);
+}
+
+.divider-warm-slate {
+  height: 1px;
+  width: 100%;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 159, 10, 0.36) 32%, rgba(148, 163, 184, 0.30) 68%, transparent 100%);
+}
+
+/* ==================== 1. BARRA SUPERIOR INTELIGENTE ==================== */
+.apple-nav {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  max-width: var(--shell-max);
+  z-index: 45;
+  height: 52px;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--nav-grad);
+  backdrop-filter: saturate(195%) blur(24px);
+  -webkit-backdrop-filter: saturate(195%) blur(24px);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  transform: translate3d(-50%, 0, 0);
+  will-change: transform, opacity;
+  transition: transform 0.34s var(--ease-apple), opacity 0.26s var(--ease-apple), max-width 0.36s var(--spring), background-color 0.28s var(--ease-apple), border-color 0.28s var(--ease-apple);
+}
+
+.apple-nav.nav-hidden {
+  transform: translate3d(-50%, -108%, 0);
+  opacity: 0.92;
+}
+
+.nav-reading-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--blue) 0%, #6366F1 55%, #30D158 100%);
+  opacity: 0.85;
+  pointer-events: none;
+  transition: transform 0.12s linear;
+}
+
+@media (min-width: 520px) {
+  .apple-nav {
+    border-left: 1px solid var(--hairline);
+    border-right: 1px solid var(--hairline);
+  }
+}
+
+.country-seg {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-alt);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 2px;
+  height: 30px;
+}
+
+.country-seg span {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-sec);
+  transition: all 0.28s var(--spring);
+}
+
+.country-seg span.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+/* ==================== 2. MENÚ INFERIOR FLOTANTE CONSTANTE ==================== */
+.bottom-tab-dock {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 50;
+  width: calc(100% - 24px);
+  max-width: calc(var(--shell-max) - 24px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--dock-bg);
+  backdrop-filter: saturate(200%) blur(26px);
+  -webkit-backdrop-filter: saturate(200%) blur(26px);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-float);
+  transition: background-color 0.28s var(--ease-apple), border-color 0.28s var(--ease-apple), max-width 0.36s var(--spring);
+}
+
+.dock-active-pill {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width;
+  transition: transform 0.44s var(--spring), width 0.44s var(--spring), opacity 0.25s ease;
+}
+
+.dock-tab {
+  position: relative;
+  z-index: 1;
+  min-height: 46px;
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 2px;
+  color: var(--text-sec);
+  text-decoration: none;
+  transition: color 0.26s ease, transform 0.22s var(--spring);
+}
+
+.dock-tab:hover { color: var(--text); }
+.dock-tab:active { transform: scale(0.93); }
+.dock-tab.active { color: var(--blue); }
+.dock-tab.active .dock-tab-label { font-weight: 600; }
+
+.section-arrival-glint {
+  animation: sectionArrive 0.72s var(--ease-apple) both;
+}
+
+@keyframes sectionArrive {
+  0% { opacity: 0.78; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.dock-tab-icon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.dock-tab-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dock-bag-badge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 113, 227, 0.45);
+}
+
+.dock-tab.has-items { color: var(--text); }
+.dock-tab.has-items .dock-tab-price { color: var(--blue); font-weight: 700; }
+
+/* ==================== BOTONES APPLE ==================== */
+.btn-apple-primary {
+  background: var(--blue);
+  color: #FFFFFF;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s var(--spring);
+}
+.btn-apple-primary:hover { background: var(--blue-hover); }
+.btn-apple-primary:active { transform: scale(0.97); }
+
+.btn-apple-secondary {
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s var(--spring);
+}
+.btn-apple-secondary:hover { background: rgba(41, 151, 255, 0.22); }
+.btn-apple-secondary:active { transform: scale(0.97); }
+
+/* ==================== CARRUSELES HORIZONTALES CONTENIDOS (DESPLAZAMIENTO VERTICAL LIBRE) ==================== */
+.h-scroll-track {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.h-scroll-track::-webkit-scrollbar { display: none; }
+
+/* ==================== BUSCADOR UNIVERSAL INTELIGENTE ==================== */
+.universal-search-shell {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.universal-search-shell:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-soft), 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.universal-search-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  padding: 13px 40px 13px 38px;
+  font-size: 14.5px;
+  font-family: inherit;
+}
+
+.universal-search-input::placeholder { color: var(--text-sec); }
+.universal-search-input:focus { outline: none; }
+
+.search-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--blue);
+  animation: pulseDot 1.1s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.35; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.search-result-panel {
+  animation: panelFadeIn 0.28s var(--ease-apple) both;
+}
+
+@keyframes panelFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== LOGOS COMPACTOS ==================== */
+.brand-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.brand-inline .ic,
+.brand-inline .fbm {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  border-radius: 4px;
+  flex: none;
+}
+
+.poster-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.50);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.poster-brand-pill .ic,
+.poster-brand-pill .fbm {
+  width: 22px;
+  height: 22px;
+  max-width: 22px;
+  max-height: 22px;
+  object-fit: contain;
+  border-radius: 5px;
+  flex: none;
+  display: block;
+}
+
+.top5-brand-icon .ic,
+.top5-brand-icon .fbm {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: 5px;
+  flex: none;
+  display: block;
+}
+
+.service-row-icon .ic,
+.service-row-icon .fbm {
+  width: 24px;
+  height: 24px;
+  max-width: 24px;
+  max-height: 24px;
+  object-fit: contain;
+  border-radius: 6px;
+  flex: none;
+  display: block;
+}
+
+.fbm {
+  display: inline-grid;
+  place-items: center;
+  background: var(--c);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5px;
+}
+
+html.dark img.logo-adapt-dark {
+  filter: brightness(0) invert(1);
+}
+
+/* ==================== CINTA DE 20 PLATAFORMAS (38x38PX) ==================== */
+.platform-dock {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  scroll-snap-type: x proximity;
+  padding: 2px 2px 8px;
+}
+
+.dock-pill {
+  scroll-snap-align: start;
+  flex: none;
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  transition: transform 0.22s var(--spring), opacity 0.2s ease;
+}
+
+.dock-pill:hover { transform: translateY(-1px); }
+.dock-pill:active { transform: scale(0.95); }
+
+.dock-squircle {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  place-items: center;
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s var(--spring);
+}
+
+.dock-pill.active .dock-squircle {
+  background: var(--surface-alt);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px var(--blue-soft), 0 6px 14px rgba(0, 0, 0, 0.22);
+  transform: scale(1.04);
+}
+
+.dock-squircle img,
+.dock-squircle .fbm {
+  width: 20px;
+  height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  object-fit: contain;
+  border-radius: 5px;
+  font-size: 9.5px;
+}
+
+.dock-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text-sec);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.dock-pill.active .dock-label {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* ==================== CARTELERA + TOP 5 ==================== */
+.stage-transition {
+  transition: opacity 0.24s var(--ease-apple), transform 0.3s var(--ease-apple);
+}
+.stage-transition.fading { opacity: 0.2; transform: translateY(4px); }
+
+.hero-poster-frame {
+  position: relative;
+  width: 100%;
+  min-height: 225px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background: #12141C;
+}
+
+.hero-poster-frame img.poster-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transform: scale(1.18);
+  filter: brightness(0.68) saturate(1.12);
+  transition: transform 0.7s var(--ease-apple);
+}
+
+.hero-poster-frame:hover img.poster-bg { transform: scale(1.22); }
+
+.hero-poster-scrim {
+  position: relative;
+  z-index: 2;
+  min-height: 225px;
+  background: linear-gradient(180deg, rgba(7, 11, 18, 0.52) 0%, rgba(7, 11, 18, 0.36) 38%, rgba(7, 11, 18, 0.94) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px;
+  color: #FFFFFF;
+}
+
+.glass-trailer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--spring);
+}
+.glass-trailer-btn:hover { background: #FFFFFF; color: #1D1D1F; }
+.glass-trailer-btn:active { transform: scale(0.97); }
+
+.top5-row {
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+.top5-row:hover { background: var(--row-hover); }
+
+.top5-trailer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--hairline);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--spring);
+}
+.top5-trailer-btn:hover { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+.top5-trailer-btn:active { transform: scale(0.96); }
+
+/* ==================== SEGMENTED CONTROL ==================== */
+.apple-seg-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-alt);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 3px;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+.apple-seg-bar::-webkit-scrollbar { display: none; }
+
+.apple-seg-pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16), 0 1px 1px rgba(0, 0, 0, 0.05);
+  transition: transform 0.34s var(--spring), width 0.34s var(--spring);
+  pointer-events: none;
+}
+
+.apple-seg-btn {
+  position: relative;
+  z-index: 1;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-sec);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.apple-seg-btn.active { color: var(--text); font-weight: 600; }
+
+/* ==================== FILAS EDITORIALES ==================== */
+.editorial-row {
+  border-bottom: 1px solid var(--hairline);
+  transition: background-color 0.2s ease;
+}
+.editorial-row:first-child { border-top: 1px solid var(--hairline); }
+.editorial-row:nth-child(even) { background-color: var(--row-zebra); }
+.editorial-row:hover { background-color: var(--row-hover); }
+.editorial-row.row-selected { background-color: var(--blue-soft) !important; }
+
+.combo-tone-2 { border-left: 2px solid rgba(41, 151, 255, 0.45); }
+.combo-tone-34 { border-left: 2px solid rgba(168, 85, 247, 0.48); }
+.combo-tone-56 { border-left: 2px solid rgba(48, 209, 88, 0.50); }
+
+.combo-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-sec);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--hairline);
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--spring);
+}
+.combo-inline-link:hover, .combo-inline-link.active {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+.combo-inline-link.active { font-weight: 600; }
+
+/* ==================== CARRUSEL HORIZONTAL CON PEEK EN PLANES ==================== */
+.planes-carousel,
+.h-carousel {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+  touch-action: pan-x pan-y;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 6px 2px 14px;
+  -webkit-overflow-scrolling: touch;
+}
+.planes-carousel::-webkit-scrollbar,
+.h-carousel::-webkit-scrollbar { display: none; }
+
+.plane-carousel-card {
+  flex: 0 0 84%;
+  max-width: 340px;
+  min-width: 0;
+  scroll-snap-align: start;
+  touch-action: pan-x pan-y;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.24s ease, background-color 0.24s ease, transform 0.24s var(--spring);
+}
+.plane-carousel-card:hover { border-color: rgba(41, 151, 255, 0.42); }
+.plane-carousel-card.card-selected {
+  border-color: var(--blue);
+  background: linear-gradient(180deg, var(--blue-soft) 0%, var(--surface) 46%);
+}
+
+.quick-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.18s var(--spring);
+}
+.quick-chip-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+.quick-chip-btn:active { transform: scale(0.95); }
+
+/* ==================== UIStepper ==================== */
+.ui-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 2px;
+  height: 32px;
+  flex: none;
+}
+
+.ui-stepper button {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s ease, transform 0.15s var(--spring);
+}
+.ui-stepper button:hover { background: var(--surface-alt); }
+.ui-stepper button:active { transform: scale(0.92); }
+.ui-stepper strong {
+  min-width: 20px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== INPUTS ==================== */
+.apple-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--hairline-strong);
+  color: var(--text);
+  border-radius: 0;
+  padding: 10px 2px;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+.apple-input::placeholder { color: var(--text-ter); }
+.apple-input:focus { outline: none; border-bottom-color: var(--blue); }
+
+/* ==================== DRAWERS, QUICK-VIEW SHEET & TRAILER MODAL ==================== */
+#bag-backdrop, #qv-backdrop, #yt-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-apple);
+}
+
+#bag-backdrop { z-index: 60; }
+#qv-backdrop { z-index: 65; }
+#yt-backdrop { z-index: 85; background: rgba(0, 0, 0, 0.76); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+
+#bag-backdrop.open, #qv-backdrop.open, #yt-backdrop.open { opacity: 1; pointer-events: auto; }
+
+#bag-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 430px;
+  background: var(--drawer-bg);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  border-left: 1px solid var(--hairline-strong);
+  box-shadow: -16px 0 48px rgba(0, 0, 0, 0.28);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.36s var(--spring);
+}
+#bag-drawer.open { transform: translateX(0); }
+
+#qv-sheet {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 75;
+  width: 100%;
+  max-width: var(--shell-max);
+  max-height: 88dvh;
+  background: var(--drawer-bg);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  border-top: 1px solid var(--hairline-strong);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(-50%, 104%, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.36s var(--spring), opacity 0.24s ease;
+}
+#qv-sheet.open { transform: translate3d(-50%, 0, 0); opacity: 1; pointer-events: auto; }
+
+@media (min-width: 640px) {
+  #qv-sheet {
+    top: 50%;
+    bottom: auto;
+    width: calc(100% - 32px);
+    max-width: 520px;
+    max-height: 85dvh;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 24px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+    transform: translate3d(-50%, -46%, 0) scale(0.96);
+  }
+  #qv-sheet.open { transform: translate3d(-50%, -50%, 0) scale(1); }
+}
+
+#yt-modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: calc(100% - 24px);
+  max-width: 720px;
+  z-index: 90;
+  background: #141416;
+  color: #F5F5F7;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.68);
+  overflow: hidden;
+  transform: translate3d(-50%, -46%, 0) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.34s var(--spring), opacity 0.22s ease;
+}
+#yt-modal.open { transform: translate3d(-50%, -50%, 0) scale(1); opacity: 1; pointer-events: auto; }
+
+.yt-aspect-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+.yt-aspect-box iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ==================== TOAST NOTIFICACIÓN ==================== */
+#toast {
+  position: fixed;
+  top: 62px;
+  left: 50%;
+  transform: translate3d(-50%, -16px, 0) scale(0.97);
+  z-index: 95;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--drawer-bg);
+  color: var(--text);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s var(--spring), opacity 0.22s ease;
+}
+#toast.on { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+</style>
+</head>
+<body>
+
+<!-- ==================== ICONOGRAFÍA VECTORIAL SF-SYMBOLS ==================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sf-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-.9 11.2a1.5 1.5 0 0 1-1.5 1.3H7.9a1.5 1.5 0 0 1-1.5-1.3L5.5 8.5Z"/><path d="M9 8.5V6.75a3 3 0 0 1 6 0V8.5"/></symbol>
+  <symbol id="sf-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.75"/><path d="M16 16l4.2 4.2"/></symbol>
+  <symbol id="sf-chev-right" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12l-5.5 5.5"/></symbol>
+  <symbol id="sf-chev-left" viewBox="0 0 24 24"><path d="M14.5 6.5L9 12l5.5 5.5"/></symbol>
+  <symbol id="sf-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="sf-moon" viewBox="0 0 24 24"><path d="M20.35 14.35A8.5 8.5 0 0 1 9.65 3.65a8.5 8.5 0 1 0 10.7 10.7Z"/></symbol>
+  <symbol id="sf-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 2.75v2M12 19.25v2M5.46 5.46l1.41 1.41M17.13 17.13l1.41 1.41M2.75 12h2M19.25 12h2M5.46 18.54l1.41-1.41M17.13 6.87l1.41-1.41"/></symbol>
+  <symbol id="sf-bolt" viewBox="0 0 24 24"><path d="M13 2.75L4.5 13.5H12l-1 7.75 8.5-10.75H12l1-7.75Z"/></symbol>
+  <symbol id="sf-shield" viewBox="0 0 24 24"><path d="M12 21.5s7.5-3.6 7.5-9.5V5.75L12 3 4.5 5.75V12c0 5.9 7.5 9.5 7.5 9.5Z"/><path d="M9 12l2.1 2.1L15.2 10"/></symbol>
+  <symbol id="sf-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="M8.75 12.2l2.15 2.15 4.45-4.45"/></symbol>
+  <symbol id="sf-play" viewBox="0 0 24 24"><path d="M8 5.75l10.25 6.25L8 18.25V5.75Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="sf-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="sf-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+  <symbol id="sf-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3.5 20.5l1.4-4.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></symbol>
+  <symbol id="sf-external" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10"/><path d="M10 14L19.5 4.5"/><path d="M19.5 13.5v5a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5V6.5A1.5 1.5 0 0 1 6 5h5"/></symbol>
+  <symbol id="sf-film" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 4.5v15M16.5 4.5v15M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/></symbol>
+  <symbol id="sf-layers" viewBox="0 0 24 24"><path d="M12 3.75L3.5 8.25 12 12.75l8.5-4.5L12 3.75Z"/><path d="M3.5 12.25L12 16.75l8.5-4.5"/><path d="M3.5 16.25L12 20.75l8.5-4.5"/></symbol>
+  <symbol id="sf-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12.5" rx="2.5"/><path d="M8.5 20.5h7"/></symbol>
+  <symbol id="sf-spark-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.25" height="7.25" rx="2"/><rect x="13.25" y="3.5" width="7.25" height="7.25" rx="2"/><rect x="3.5" y="13.25" width="7.25" height="7.25" rx="2"/><rect x="13.25" y="13.25" width="7.25" height="7.25" rx="2"/></symbol>
+  <symbol id="sf-desktop" viewBox="0 0 24 24"><rect x="2.75" y="4" width="18.5" height="12.5" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+  <symbol id="sf-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.75" width="11" height="18.5" rx="2.2"/><path d="M10.75 18.25h2.5"/></symbol>
+</svg>
+
+<div id="app-shell">
+  <!-- ==================== 1. BARRA SUPERIOR INTELIGENTE ==================== -->
+  <header id="top-nav" class="apple-nav">
+    <div class="w-full h-full px-4 flex items-center justify-between gap-2">
+      <a href="#inicio" data-jump="#inicio" class="sf-display font-semibold text-[16px] tracking-[-0.03em] text-[var(--text)] shrink-0 flex items-center gap-2" style="text-decoration:none">
+        <span class="w-2 h-2 rounded-full bg-[var(--blue)] inline-block"></span>
+        <span>MISAKROOS</span>
+        <span class="hidden sm:inline-block text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[var(--surface-alt)] text-[var(--text-sec)] border border-[var(--hairline)]">Streaming</span>
+      </a>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="country-switch" class="country-seg" data-country="toggle" aria-label="Cambiar moneda entre Argentina y Uruguay" title="Cambiar país">
+          <span id="c-ar" class="active">AR$</span>
+          <span id="c-uy">UY$</span>
+        </button>
+
+        <button id="viewport-switch" data-viewport="toggle" aria-label="Alternar vista móvil o PC" title="Vista Móvil / PC" class="hidden md:grid w-8 h-8 rounded-full place-items-center text-[var(--text)] opacity-80 hover:opacity-100 hover:bg-[var(--surface-alt)] transition">
+          <svg id="viewport-icon" width="15" height="15" style="stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-desktop"/></svg>
+        </button>
+
+        <button id="theme-switch" data-theme="toggle" aria-label="Cambiar apariencia claro u oscuro" title="Apariencia" class="w-8 h-8 rounded-full grid place-items-center text-[var(--text)] opacity-85 hover:opacity-100 hover:bg-[var(--surface-alt)] transition">
+          <svg id="theme-icon" width="15" height="15" style="stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-sun"/></svg>
+        </button>
+
+        <button id="nav-bag-btn" data-open-bag="1" aria-label="Abrir bolsa de pedido" class="relative h-8 px-2.5 rounded-full flex items-center gap-1.5 text-[var(--text)] bg-[var(--surface-alt)]/70 hover:bg-[var(--surface-alt)] border border-[var(--hairline)] transition">
+          <svg width="15" height="15" style="stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-bag"/></svg>
+          <span id="nav-bag-count" class="tabular text-[11px] font-semibold px-1.5 py-0.5 rounded-full bg-[var(--blue)] text-white hidden">0</span>
+        </button>
+      </div>
+    </div>
+    <div id="nav-reading-progress" class="nav-reading-progress" aria-hidden="true"></div>
+  </header>
+
+  <main class="w-full">
+    <!-- ==================== BANDA 1: HERO + BUSCADOR UNIVERSAL + CARTELERA & TOP 5 ==================== -->
+    <section id="inicio" class="band-cartelera pt-6 pb-12 px-4">
+      <div class="w-full">
+        <div class="pb-6 border-b border-[var(--hairline)]">
+          <div class="flex flex-wrap items-center gap-2 text-[12px] font-medium text-[var(--text-sec)]">
+            <span id="greet">Buenas noches · ¿Qué vemos hoy?</span>
+            <span class="text-[var(--text-ter)]">·</span>
+            <span id="phrase" class="text-[var(--blue)] font-semibold">Entrega inmediata</span>
+          </div>
+
+          <h1 class="sf-display font-bold text-[32px] leading-[1.06] tracking-[-0.032em] text-[var(--text)] mt-2">
+            MISAKROOS. <span class="text-[var(--text-sec)]">Tu streaming, sin vueltas.</span>
+          </h1>
+
+          <div class="mt-4 flex flex-wrap items-center gap-2.5">
+            <a href="#sec-armador" data-jump="#sec-armador" class="btn-apple-primary rounded-full px-4 py-2 text-[13.5px]">
+              Armar mi plan
+            </a>
+            <a href="#sec-combos" data-jump="#sec-combos" class="btn-apple-secondary rounded-full px-4 py-2 text-[13.5px]">
+              Ver combos con descuento
+            </a>
+          </div>
+        </div>
+
+        <!-- Pilares de servicio -->
+        <div class="py-3.5 border-b border-[var(--hairline)] flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] font-medium text-[var(--text-sec)]">
+          <span class="inline-flex items-center gap-1.5 text-[var(--text)]">
+            <svg width="13" height="13" class="text-[var(--blue)] shrink-0" style="stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-bolt"/></svg>
+            Entrega inmediata
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-[var(--text)]">
+            <svg width="13" height="13" class="text-[var(--green)] shrink-0" style="stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-shield"/></svg>
+            Garantía por el tiempo contratado
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-[var(--text)]">
+            <svg width="13" height="13" class="text-[var(--amber)] shrink-0" style="stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-check-circle"/></svg>
+            Cuentas originales
+          </span>
+        </div>
+
+        <!-- BUSCADOR UNIVERSAL INTELIGENTE -->
+        <div class="pt-6 pb-2">
+          <div class="mb-3">
+            <p class="text-[15px] font-semibold text-[var(--text)] leading-snug">
+              ¿Querés saber dónde ver una serie o película?
+            </p>
+            <p class="text-[12.5px] text-[var(--text-sec)] mt-0.5">
+              Buscala acá o escribí una plataforma y te decimos dónde verla y cuánto sale.
+            </p>
+            <div class="h-scroll-track flex items-center gap-1.5 mt-2.5 pb-1" aria-label="Búsquedas sugeridas">
+              <button type="button" data-quick-search="El juego del calamar" class="quick-chip-btn">El juego del calamar</button>
+              <button type="button" data-quick-search="The Boys" class="quick-chip-btn">The Boys</button>
+              <button type="button" data-quick-search="Intensamente 2" class="quick-chip-btn">Intensamente 2</button>
+              <button type="button" data-quick-search="Netflix" class="quick-chip-btn">Netflix</button>
+            </div>
+          </div>
+
+          <div class="universal-search-shell">
+            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--blue)] pointer-events-none" width="15" height="15" style="stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-search"/></svg>
+            <input id="universal-q" class="universal-search-input" type="text" autocomplete="off" placeholder="Escribí una serie, película o servicio…" aria-label="Buscador universal de servicios, series y películas">
+            <button id="universal-q-clear" type="button" aria-label="Limpiar búsqueda universal" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[var(--surface-alt)] text-[var(--text-sec)] hover:text-[var(--text)] grid place-items-center">
+              <svg width="11" height="11" style="stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round"><use href="#sf-close"/></svg>
+            </button>
+          </div>
+
+          <div id="universal-search-results" class="mt-3"></div>
+        </div>
+
+        <!-- CARTELERA & RANKINGS -->
+        <div id="sec-cartelera" class="pt-6">
+          <div class="mb-3.5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.11em] text-[var(--blue)]">Cartelera &amp; Rankings</p>
+            <h2 class="sf-display text-[25px] font-bold mt-0.5 text-[var(--text)] leading-tight">
+              Explorá cada plataforma y su Top 5.
+            </h2>
+            <p class="text-[12px] text-[var(--text-sec)] mt-0.5">Tocá cualquier ícono para explorar o abrir su ficha oficial</p>
+          </div>
+
+          <!-- Cinta horizontal compacta con las 20 plataformas (38x38px) -->
+          <div id="platform-dock" class="h-scroll-track platform-dock mb-4" role="tablist" aria-label="Plataformas y servicios disponibles"></div>
+
+          <!-- Escenario unificado: Estreno destacado + Top 5 con tráiler individual -->
+          <div id="cartelera-stage" class="stage-transition"></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider-blue-indigo">
+
+    <!-- ==================== BANDA 2: PLANES INDIVIDUALES (CARRUSEL CON PEEK) Y PAQUETES INTEGRADOS ==================== -->
+    <section id="sec-armador" class="band-armador py-14 px-4">
+      <div class="w-full">
+        <div class="pb-6 border-b border-[var(--hairline)]">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--blue)]">Perfiles individuales y paquetes integrados</p>
+          <h2 class="sf-display text-[27px] font-bold mt-1 leading-[1.1] text-[var(--text)]">
+            Elegí perfiles sueltos o combiná con descuento.
+          </h2>
+          <p class="text-[13.5px] text-[var(--text-sec)] mt-2">
+            2 servicios: <strong class="text-[var(--green)] font-semibold">10% OFF</strong> ·
+            3 y 4 servicios: <strong class="text-[var(--green)] font-semibold">20% OFF</strong> ·
+            5 y 6 servicios: <strong class="text-[var(--green)] font-semibold">25% OFF</strong>.
+            Si sumás perfiles sueltos que forman un combo, podés fusionarlos con un toque.
+          </p>
+
+          <div class="relative w-full mt-4">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-sec)] pointer-events-none" width="14" height="14" style="stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-search"/></svg>
+            <input id="q" class="w-full bg-[var(--surface-alt)] border border-[var(--hairline)] text-[var(--text)] rounded-xl py-2.5 px-8 text-[14px] focus:outline-none focus:border-[var(--blue)]" type="text" autocomplete="off" placeholder="Filtrar catálogo…" aria-label="Filtrar plataforma o servicio">
+            <button id="q-clear" type="button" aria-label="Limpiar filtro" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[var(--surface)] text-[var(--text-sec)] hover:text-[var(--text)] grid place-items-center">
+              <svg width="10" height="10" style="stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round"><use href="#sf-close"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Banner vivo de Fusión con Ahorro -->
+        <div id="live-fusion-banner"></div>
+
+        <!-- Filtros por categoría + Carrusel horizontal con peek -->
+        <div class="pt-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div id="cat-filters" class="h-scroll-track flex items-center gap-1.5 pb-1 flex-1"></div>
+            <div id="planes-carousel-controls" class="flex items-center gap-1.5 shrink-0 pl-1">
+              <span id="planes-carousel-counter" class="tabular text-[11.5px] font-medium text-[var(--text-sec)]">1 / 17</span>
+              <button type="button" id="planes-prev-btn" aria-label="Plataforma anterior" class="w-7 h-7 rounded-full bg-[var(--surface-alt)] border border-[var(--hairline)] grid place-items-center text-[var(--text)] hover:border-[var(--blue)] transition">
+                <svg width="12" height="12" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-chev-left"/></svg>
+              </button>
+              <button type="button" id="planes-next-btn" aria-label="Siguiente plataforma" class="w-7 h-7 rounded-full bg-[var(--surface-alt)] border border-[var(--hairline)] grid place-items-center text-[var(--text)] hover:border-[var(--blue)] transition">
+                <svg width="12" height="12" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-chev-right"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="singles-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider-emerald-cyan">
+
+    <!-- ==================== BANDA 3: TV DIGITAL ==================== -->
+    <section id="sec-tv" class="band-tv py-14 px-4">
+      <div class="w-full">
+        <div class="mb-5">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.11em] text-[var(--green)]">Televisión en vivo y entretenimiento</p>
+          <h2 class="sf-display text-[26px] font-bold mt-0.5 text-[var(--text)]">TV digital</h2>
+          <p class="text-[12.5px] text-[var(--text-sec)] mt-0.5">Activación inmediata · Canales en vivo, deportes y películas</p>
+        </div>
+
+        <div id="tv-container"></div>
+      </div>
+    </section>
+
+    <hr class="divider-violet-blue">
+
+    <!-- ==================== BANDA 4: COMBOS CON AHORRO ==================== -->
+    <section id="sec-combos" class="band-combos py-14 px-4">
+      <div class="w-full">
+        <div class="mb-6">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.11em] text-[var(--blue)]">Paquetes con ahorro automático</p>
+          <h2 class="sf-display text-[26px] font-bold mt-0.5 text-[var(--text)]">Combos multiplataforma</h2>
+          <p class="text-[13.5px] text-[var(--text-sec)] mt-1">Elegí la combinación ideal y ahorrá hasta un 25% sobre el valor individual.</p>
+
+          <div id="filters" class="apple-seg-bar mt-4" role="tablist" aria-label="Filtrar combos por cantidad de servicios">
+            <div id="seg-pill" class="apple-seg-pill"></div>
+          </div>
+        </div>
+
+        <div id="combos-grid"></div>
+      </div>
+    </section>
+
+    <hr class="divider-warm-slate">
+
+    <!-- ==================== BANDA 5: TRAYECTORIA Y OPINIONES ==================== -->
+    <section id="sec-trayectoria" class="band-trust py-14 px-4">
+      <div class="w-full">
+        <div class="mb-7">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--amber)]">Trayectoria MISAKROOS</p>
+          <h2 class="sf-display text-[27px] font-bold mt-1 leading-[1.1] text-[var(--text)]">
+            Tu confianza, nuestra prioridad.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 border-y border-[var(--hairline)]">
+          <div class="py-6 pr-4 border-r border-[var(--hairline)]">
+            <div class="sf-display tabular text-[34px] font-bold tracking-tight leading-none text-[var(--text)]">+3 años</div>
+            <p class="text-[13.5px] text-[var(--text-sec)] mt-2">Desde julio de 2023 brindando servicio continuo.</p>
+          </div>
+          <div class="py-6 pl-4">
+            <div class="sf-display tabular text-[34px] font-bold tracking-tight leading-none text-[var(--blue)]">+900</div>
+            <p class="text-[13.5px] text-[var(--text-sec)] mt-2">Clientes atendidos en Argentina y Uruguay.</p>
+          </div>
+        </div>
+
+        <div id="sec-opiniones" class="mt-10 space-y-10">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-3.5">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-sec)]">
+                Experiencias de clientes
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button id="rev-prev" type="button" aria-label="Testimonio anterior" class="w-7 h-7 rounded-full bg-[var(--surface-alt)] border border-[var(--hairline)] grid place-items-center text-[var(--text)] hover:opacity-80 transition">
+                  <svg width="12" height="12" style="stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-chev-left"/></svg>
+                </button>
+                <button id="rev-next" type="button" aria-label="Siguiente testimonio" class="w-7 h-7 rounded-full bg-[var(--surface-alt)] border border-[var(--hairline)] grid place-items-center text-[var(--text)] hover:opacity-80 transition">
+                  <svg width="12" height="12" style="stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-chev-right"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <blockquote id="social-quote-wrap" class="transition-opacity duration-300">
+              <p id="social-message" class="sf-display text-[19px] font-semibold leading-[1.32] tracking-[-0.02em] text-[var(--text)]">
+                “¡Excelente servicio! Me atendieron enseguida y quedó todo funcionando perfecto.”
+              </p>
+              <footer class="mt-3 flex items-center gap-2 text-[13px] text-[var(--text-sec)]">
+                <cite id="social-client" class="not-italic font-semibold text-[var(--text)]">Ramiro G.</cite>
+                <span>·</span>
+                <span>Cliente verificado</span>
+              </footer>
+            </blockquote>
+
+            <div class="mt-7 pt-6 border-t border-[var(--hairline)] flex flex-col gap-2.5">
+              <p class="text-[13.5px] text-[var(--text-sec)]">¿Tenés alguna duda antes de elegir tu plan?</p>
+              <a id="wa-help" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[var(--blue)] hover:underline" style="text-decoration:none">
+                <svg width="15" height="15" style="stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-chat"/></svg>
+                <span>Hablar con Misakroos por WhatsApp</span>
+                <svg width="13" height="13" style="stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-chev-right"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-8 border-t border-[var(--hairline)]">
+            <h3 class="sf-display text-[20px] font-bold">Dejanos tu opinión</h3>
+            <p class="text-[13px] text-[var(--text-sec)] mt-1">Tu experiencia nos ayuda a seguir mejorando.</p>
+
+            <form id="opinion-form" class="grid gap-4 mt-4">
+              <div>
+                <label for="op-nombre" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-sec)]">Tu nombre</label>
+                <input id="op-nombre" class="apple-input" name="nombre" maxlength="50" placeholder="¿Cómo te llamás?" required>
+              </div>
+              <div>
+                <label for="op-comentario" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-sec)]">Tu comentario</label>
+                <textarea id="op-comentario" class="apple-input" name="comentario" rows="3" maxlength="400" placeholder="Contanos cómo fue tu experiencia..." required></textarea>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <button class="btn-apple-primary rounded-full px-5 py-2.5 text-[13.5px]" type="submit">Enviar opinión</button>
+                <p id="opinion-feedback" class="text-[12.5px] font-medium text-[var(--green)]" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <hr class="divider-blue-indigo">
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="band-armador py-8 px-4 text-[11.5px] text-[var(--text-sec)]">
+    <div class="w-full flex flex-col gap-3 text-center">
+      <p id="footer-legal">© MISAKROOS · Servicios digitales · Precios en pesos argentinos (ARS) · Las marcas pertenecen a sus respectivos dueños.</p>
+      <div class="flex items-center justify-center gap-5">
+        <a href="#inicio" data-jump="#inicio" class="hover:text-[var(--text)]" style="text-decoration:none;color:inherit">Volver arriba</a>
+        <button data-open-bag="1" class="text-[var(--blue)] font-medium hover:underline">Ver mi bolsa</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== 2. MENÚ INFERIOR FLOTANTE CONSTANTE ==================== -->
+<nav id="bottom-dock" class="bottom-tab-dock" aria-label="Navegación rápida de secciones">
+  <div id="dock-active-pill" class="dock-active-pill" aria-hidden="true"></div>
+
+  <button type="button" class="dock-tab active" data-spy-target="sec-cartelera" data-jump="#sec-cartelera">
+    <span class="dock-tab-icon">
+      <svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-film"/></svg>
+    </span>
+    <span class="dock-tab-label">Cartelera</span>
+  </button>
+
+  <button type="button" class="dock-tab" data-spy-target="sec-armador" data-jump="#sec-armador">
+    <span class="dock-tab-icon">
+      <svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-layers"/></svg>
+    </span>
+    <span class="dock-tab-label">Planes</span>
+  </button>
+
+  <button type="button" class="dock-tab" data-spy-target="sec-tv" data-jump="#sec-tv">
+    <span class="dock-tab-icon">
+      <svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-tv"/></svg>
+    </span>
+    <span class="dock-tab-label">TV Digital</span>
+  </button>
+
+  <button type="button" class="dock-tab" data-spy-target="sec-combos" data-jump="#sec-combos">
+    <span class="dock-tab-icon">
+      <svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-spark-grid"/></svg>
+    </span>
+    <span class="dock-tab-label">Combos</span>
+  </button>
+
+  <button type="button" id="dock-bag-tab" class="dock-tab" data-open-bag="1" aria-label="Abrir bolsa de pedido">
+    <span class="dock-tab-icon">
+      <svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-bag"/></svg>
+      <span id="dock-bag-badge" class="dock-bag-badge tabular hidden">0</span>
+    </span>
+    <span id="dock-bag-label" class="dock-tab-label dock-tab-price tabular">Bolsa</span>
+  </button>
+</nav>
+
+<!-- ==================== PANEL LATERAL DE BOLSA ==================== -->
+<div id="bag-backdrop" data-close-bag="1"></div>
+<aside id="bag-drawer" aria-label="Tu Bolsa de Pedido" role="dialog" aria-modal="true">
+  <div class="px-5 py-4 border-b border-[var(--hairline)] flex items-center justify-between">
+    <div>
+      <h2 class="sf-display text-[20px] font-bold">Tu bolsa</h2>
+      <p id="bag-subtitle" class="text-[12.5px] text-[var(--text-sec)]">Revisá tu selección antes de enviar</p>
+    </div>
+    <button data-close-bag="1" aria-label="Cerrar bolsa" class="w-8 h-8 rounded-full bg-[var(--surface-alt)] border border-[var(--hairline)] grid place-items-center text-[var(--text)] hover:opacity-80">
+      <svg width="14" height="14" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><use href="#sf-close"/></svg>
+    </button>
+  </div>
+
+  <div id="pedido-body" class="flex-1 overflow-y-auto px-5 pt-5 pb-28"></div>
+</aside>
+
+<!-- ==================== QUICK-VIEW SHEET / FICHA OFICIAL DEL SERVICIO ==================== -->
+<div id="qv-backdrop" data-close-qv="1"></div>
+<section id="qv-sheet" aria-label="Ficha oficial del servicio" role="dialog" aria-modal="true">
+  <div class="sm:hidden pt-2.5 pb-1 flex justify-center shrink-0">
+    <span class="w-9 h-1 rounded-full bg-[var(--hairline-strong)]"></span>
+  </div>
+  <div class="px-5 pt-3 sm:pt-5 pb-3.5 border-b border-[var(--hairline)] flex items-start justify-between gap-3 shrink-0">
+    <div id="qv-header" class="min-w-0 flex-1"></div>
+    <button data-close-qv="1" aria-label="Cerrar detalle" class="w-8 h-8 rounded-full bg-[var(--surface-alt)] border border-[var(--hairline)] grid place-items-center text-[var(--text)] hover:opacity-80 shrink-0">
+      <svg width="14" height="14" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><use href="#sf-close"/></svg>
+    </button>
+  </div>
+  <div id="qv-body" class="flex-1 overflow-y-auto px-5 pt-4 pb-8"></div>
+</section>
+
+<!-- ==================== VENTANA FLOTANTE DE TRÁILER YOUTUBE ==================== -->
+<div id="yt-backdrop" data-close-yt="1"></div>
+<section id="yt-modal" aria-label="Tráiler oficial" role="dialog" aria-modal="true">
+  <div class="px-4 py-3.5 border-b border-white/10 flex items-center justify-between gap-3">
+    <div id="yt-header" class="min-w-0 flex-1 flex items-center gap-2.5 flex-wrap"></div>
+    <button data-close-yt="1" aria-label="Cerrar tráiler" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 grid place-items-center text-white transition shrink-0">
+      <svg width="14" height="14" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><use href="#sf-close"/></svg>
+    </button>
+  </div>
+  <div id="yt-player-wrap" class="yt-aspect-box"></div>
+  <div id="yt-footer" class="px-4 py-3.5 bg-white/[0.03] border-t border-white/10 flex flex-wrap items-center justify-between gap-3"></div>
+</section>
+
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var WA = '5492645182955';
+  function $(id){ return document.getElementById(id); }
+
+  var COUNTRY = 'AR';
+  var CURRENCY = {
+    AR: {symbol: '$', locale: 'es-AR', code: 'ARS'},
+    UY: {symbol: '$U ', locale: 'es-UY', code: 'UYU'}
+  };
+
+  function fmt(n){
+    var c = CURRENCY[COUNTRY];
+    return c.symbol + Math.round(n).toLocaleString(c.locale);
+  }
+
+  function priceLabel(){
+    return COUNTRY === 'AR' ? 'Precios en pesos argentinos (ARS)' : 'Precios en pesos uruguayos (UYU)';
+  }
+
+  var STREAMING_DISCOUNT_SERVICES = ['Netflix','Disney+','Prime Video','Paramount+','HBO Max','Universal+','ViX Premium'];
+  function hasProfileDiscount(service){
+    return STREAMING_DISCOUNT_SERVICES.indexOf(service) !== -1;
+  }
+
+  function secondProfileDiscount(){
+    return COUNTRY === 'AR' ? (3100 / 8500) : (50 / 350);
+  }
+
+  function consultCanva(){
+    var msg = '¡Hola Misakroos! Quisiera consultar el precio y los planes disponibles de Canva Pro. ¿Me pueden pasar las opciones?';
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  }
+
+  function profileUnitPrice(service, unit){
+    var base = P[service] || 0;
+    if (unit <= 1 || !hasProfileDiscount(service)) return base;
+    if (service === 'Netflix' && COUNTRY === 'AR') return unit === 2 ? 5400 : Math.round(base * (1 - secondProfileDiscount()));
+    if (service === 'Netflix' && COUNTRY === 'UY') return unit === 2 ? 300 : Math.round(base * (1 - secondProfileDiscount()));
+    return Math.round(base * (1 - secondProfileDiscount()));
+  }
+
+  function norm(s){
+    var out = '', t = String(s).normalize('NFD');
+    for (var i = 0; i !== t.length; i++) {
+      var c = t.charCodeAt(i);
+      if (c > 879 || 768 > c) out += t.charAt(i);
+    }
+    return out.toLowerCase();
+  }
+
+  /* ---------- MARCAS Y LOGOS ---------- */
+  var BRANDS = {
+    'Netflix':     {k:'netflix',   slug:'netflix',       domain:'netflix.com',       c:'E50914', i:'N',  al:'net series peliculas',               cat:'streaming', grad:'linear-gradient(135deg,#2a080a,#0f0f12)'},
+    'Disney+':     {k:'disney',    slug:'disneyplus',    domain:'disneyplus.com',    c:'4F7CFF', i:'D+', al:'disney plus marvel star wars pixar', cat:'streaming', grad:'linear-gradient(135deg,#091936,#0c101a)'},
+    'Prime Video': {k:'prime',     slug:'primevideo',    domain:'primevideo.com',    c:'00A8E1', i:'P',  al:'amazon prime video',                 cat:'streaming', grad:'linear-gradient(135deg,#072333,#0c1117)'},
+    'Paramount+':  {k:'paramount', slug:'paramountplus', domain:'paramountplus.com', c:'2F7BFF', i:'P+', al:'paramount plus futbol sudamericana', cat:'streaming', grad:'linear-gradient(135deg,#0a1e42,#0d1017)'},
+    'HBO Max':     {k:'hbo',       slug:'hbomax',        domain:'max.com',           c:'A855F7', i:'H',  al:'max hbo warner dc',                  cat:'streaming', grad:'linear-gradient(135deg,#230d38,#0f0d14)'},
+    'Universal+':  {k:'universal', slug:null,            domain:'universalplus.com', c:'D97706', i:'U+', al:'universal plus nbc',                 cat:'streaming', grad:'linear-gradient(135deg,#2c1e07,#12100c)'},
+    'ViX Premium': {k:'vix',       slug:null,            domain:'vix.com',           c:'D97706', i:'ViX',al:'vix premium novelas liga mx',        cat:'streaming', grad:'linear-gradient(135deg,#331806,#120e0b)'},
+    'Apple TV+ Premium con MLS': {k:'appletv', slug:'appletv', domain:'tv.apple.com', c:'1D1D1F', i:'TV', al:'apple tv mls messi futbol', short:'Apple TV+ MLS', cat:'streaming', adaptDark:true, grad:'linear-gradient(135deg,#1d1d22,#0b0b0d)'},
+    'Viki Rakuten': {k:'viki',     slug:'rakutenviki',   domain:'viki.com',          c:'F04462', i:'V',  al:'viki rakuten kdrama doramas',   short:'Viki Rakuten',  cat:'streaming', grad:'linear-gradient(135deg,#330d16,#120c0e)'},
+    'CapCut':      {k:'capcut',    slug:'capcut',        domain:'capcut.com',        c:'1D1D1F', i:'CC', al:'capcut editor video',                cat:'ia', adaptDark:true},
+    'ChatGPT':     {k:'chatgpt',   slug:'openai',        domain:'chatgpt.com',       c:'10A37F', i:'GPT',al:'gpt openai inteligencia artificial', cat:'ia'},
+    'Perplexity Premium': {k:'perplexity', slug:'perplexity', domain:'perplexity.ai', c:'20B8A5', i:'P', al:'perplexity ia buscador',        short:'Perplexity',    cat:'ia'},
+    'Canva Pro':   {k:'canva',     slug:'canva',         domain:'canva.com',         c:'7D2AE8', i:'C',  al:'canva pro diseno',                   cat:'ia'},
+    'YouTube Premium': {k:'youtube', slug:'youtube',     domain:'youtube.com',       c:'FF0033', i:'YT', al:'youtube premium music',              cat:'musica'},
+    'Spotify Premium': {k:'spotify', slug:'spotify',     domain:'spotify.com',       c:'1ED760', i:'S',  al:'spotify premium musica',             cat:'musica'},
+    'Deezer':      {k:'deezer',    slug:'deezer',        domain:'deezer.com',        c:'A238FF', i:'D',  al:'deezer musica hifi',                 cat:'musica'},
+    'Surfshark VPN': {k:'surfshark', slug:'surfshark',   domain:'surfshark.com',     c:'28B5B0', i:'S',  al:'surfshark vpn privacidad',      short:'Surfshark',     cat:'musica'},
+    'Flujo TV':    {k:'flujotv',   slug:null,            domain:'',                  c:'0071E3', i:'F',  al:'flujo tv canales vivo futbol',       category:'TV digital', cat:'tv'},
+    'Stella TV':   {k:'stellatv',  slug:null,            domain:'',                  c:'7C3AED', i:'S',  al:'stella tv canales vivo',             category:'TV digital', cat:'tv'},
+    'PS Next':     {k:'psnext',    slug:null,            domain:'play.google.com',   c:'E11D48', i:'PS', al:'ps next playstore tv',               category:'TV digital', cat:'tv'}
+  };
+
+  function sources(n){
+    var b = BRANDS[n] || {slug:null, domain:'', c:'86868B', i:'+'}, s = [];
+    if (b.slug) s.push('https://cdn.simpleicons.org/' + b.slug + '/' + b.c);
+    if (b.domain) s.push('https://www.google.com/s2/favicons?domain=' + b.domain + '&sz=64');
+    return s;
+  }
+
+  function fallback(n){
+    var b = BRANDS[n] || {c:'86868B', i:'+'};
+    return '<span class="fbm" style="--c:#' + b.c + '">' + b.i + '</span>';
+  }
+
+  function img(n, forceLight){
+    var srcs = sources(n);
+    if (!srcs.length) return fallback(n);
+    var b = BRANDS[n] || {};
+    var cls = 'ic' + (b.adaptDark && !forceLight ? ' logo-adapt-dark' : '');
+    var extraStyle = (b.adaptDark && forceLight) ? ' style="filter:brightness(0) invert(1)"' : '';
+    return '<img class="' + cls + '"' + extraStyle + ' src="' + srcs[0] + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-n="' + n + '" data-s="0">';
+  }
+
+  function brandInline(n){
+    return '<span class="brand-inline" title="' + n + '">' + img(n, false) + '<span>' + n + '</span></span>';
+  }
+
+  function posterBrand(n){
+    return '<span class="poster-brand-pill">' + img(n, true) + '<span>' + n + '</span></span>';
+  }
+
+  document.addEventListener('error', function(e){
+    var t = e.target;
+    if (!t || t.tagName !== 'IMG' || !t.dataset.n) return;
+    var next = sources(t.dataset.n)[+t.dataset.s + 1];
+    if (next) {
+      t.dataset.s = +t.dataset.s + 1;
+      t.src = next;
+    } else {
+      t.outerHTML = fallback(t.dataset.n);
+    }
+  }, true);
+
+  /* ---------- INFORMACIÓN OFICIAL + CARTELERA + TOP 5 CON TRÁILER INDIVIDUAL ---------- */
+  var INFO = {
+    'Netflix': {
+      one: 'Series, películas y documentales originales con estrenos cada semana.',
+      more: 'Incluye series y películas originales, documentales, contenido infantil y juegos. Podés verlo en celular, tele, tablet y compu.',
+      official: {
+        specs: ['Hasta 4K Ultra HD + HDR y Dolby Vision', 'Audio espacial y Dolby Atmos en títulos compatibles', 'Descargas offline en iOS, Android y Windows'],
+        devices: 'Smart TV, Apple TV, Chromecast, PlayStation, Xbox, PC, Mac, iOS y Android.'
+      },
+      hot: {t: 'Palomas negras – Temporada 2', d: 'Vuelve el thriller de espías con Keira Knightley. Estreno el 5 de noviembre.', yt: 'MOU2thjq6Z0'},
+      top5: [
+        {title: 'Palomas negras (T2)', genre: 'Thriller de espías', tag: 'N.º 1 en Series', yt: 'MOU2thjq6Z0'},
+        {title: 'El juego del calamar (T2)', genre: 'Suspenso · Drama', tag: 'Tendencia global', yt: 'Oh_B9Ejvn-8'},
+        {title: 'Envidiosa (T4)', genre: 'Comedia argentina', tag: 'Top Argentina', yt: 'sWiPzcjEEWI'},
+        {title: 'Senna', genre: 'Miniserie biográfica', tag: 'Aclamada', yt: 'dfto0hTKdzg'},
+        {title: 'Cien años de soledad', genre: 'Drama · Realismo mágico', tag: 'Imperdible', yt: 'LuUUCeR8Wqw'}
+      ]
+    },
+    'Disney+': {
+      one: 'Disney, Pixar, Marvel, Star Wars y National Geographic en un solo lugar.',
+      more: 'Todo el universo Disney para toda la familia: clásicos animados, estrenos Pixar, series de Marvel y Star Wars, y documentales de National Geographic.',
+      official: {
+        specs: ['IMAX Enhanced, 4K UHD, Dolby Vision y HDR10', 'Sonido envolvente Dolby Atmos 5.1', 'Descargas ilimitadas en hasta 10 dispositivos móviles'],
+        devices: 'Smart TV, Apple TV, Roku, Chromecast, consolas, navegadores web, iOS y Android.'
+      },
+      hot: {t: 'VisionQuest (Marvel)', d: 'La serie de Visión se acerca a su final: episodio final el 10 de noviembre. También llega La emperatriz divorciada el 4 de noviembre.', yt: 'Oqf2hvtqE6Y'},
+      top5: [
+        {title: 'VisionQuest (Marvel)', genre: 'Marvel Studios', tag: 'Estreno destacado', yt: 'Oqf2hvtqE6Y'},
+        {title: 'Daredevil: Born Again', genre: 'Acción · Marvel', tag: 'N.º 1 en Series', yt: 'DyEKs7lc0kY'},
+        {title: 'IntensaMente 2', genre: 'Disney · Pixar', tag: 'N.º 1 en Cine', yt: 'EhoqrwKaqRo'},
+        {title: 'El Oso (The Bear)', genre: 'Drama · FX', tag: 'Multi-Emmy', q: 'The Bear trailer oficial Disney Plus'},
+        {title: 'La emperatriz divorciada', genre: 'Drama · Romance', tag: 'Nuevo estreno', q: 'La emperatriz divorciada trailer oficial Disney Plus'}
+      ]
+    },
+    'Prime Video': {
+      one: 'Series y películas originales de Amazon, más cine de estreno y clásicos.',
+      more: 'Producciones originales de Prime, películas, series y títulos para alquilar o ver incluidos. Ideal para mirar en cualquier dispositivo.',
+      official: {
+        specs: ['4K Ultra HD, HDR10+ y Dolby Vision', 'Función X-Ray con datos de reparto, música y escenas en tiempo real', 'Descargas para ver sin conexión en móviles y tablets'],
+        devices: 'Smart TV, Fire TV, Apple TV, Chromecast, consolas, web, iOS y Android.'
+      },
+      hot: {t: 'Los anillos de poder – Temporada 3', d: 'Vuelve la serie más ambiciosa de la plataforma durante noviembre.', yt: 'maP_Kyy3DCA'},
+      top5: [
+        {title: 'Los anillos de poder (T3)', genre: 'Fantasía épica', tag: 'N.º 1 Global', yt: 'maP_Kyy3DCA'},
+        {title: 'The Boys (T5)', genre: 'Acción · Sátira', tag: 'Top Series', yt: 'v5oDSE2Uwb8'},
+        {title: 'Fallout (T2)', genre: 'Ciencia ficción', tag: 'Aclamada', yt: 'AGLxj7j-hTU'},
+        {title: 'Reacher', genre: 'Acción · Crimen', tag: 'Tendencia', q: 'Reacher trailer oficial Prime Video'},
+        {title: 'Culpa Tuya', genre: 'Romance juvenil', tag: 'Muy vista', q: 'Culpa Tuya trailer oficial Prime Video'}
+      ]
+    },
+    'HBO Max': {
+      one: 'Series premium de HBO, cine de Warner y DC y contenido original.',
+      more: 'Las series más premiadas de HBO, películas de Warner Bros. y DC, documentales y estrenos originales de la plataforma.',
+      official: {
+        specs: ['4K Ultra HD, Dolby Vision y Dolby Atmos en estrenos', 'Catálogo completo de HBO, Warner Bros., DC, Cartoon Network y Adult Swim', 'Perfiles personalizados con control parental y descargas offline'],
+        devices: 'Smart TV, Apple TV, Android TV, Chromecast, PlayStation, Xbox, web y móviles.'
+      },
+      hot: {t: 'La edad dorada – Temporada 4', d: 'Llega la nueva temporada del drama de época, uno de los grandes estrenos de noviembre.', yt: 'MqRa6X31lUk'},
+      top5: [
+        {title: 'La edad dorada (T4)', genre: 'Drama de época · HBO', tag: 'Estreno destacado', yt: 'MqRa6X31lUk'},
+        {title: 'The White Lotus (T3)', genre: 'Drama · Sátira HBO', tag: 'N.º 1 en Series', yt: 'XwQRkOK5KC4'},
+        {title: 'The Last of Us (T2)', genre: 'Drama postapocalíptico', tag: 'Imperdible', yt: '_zHPsmXCjB0'},
+        {title: 'El Pingüino', genre: 'Crimen · DC Studios', tag: 'Top 4', q: 'El Pinguino trailer oficial Max HBO'},
+        {title: 'Duna: Parte Dos', genre: 'Ciencia ficción · Warner', tag: 'N.º 1 en Cine', q: 'Duna Parte Dos trailer oficial espanol'}
+      ]
+    },
+    'Paramount+': {
+      one: 'Series, cine de Paramount, Nickelodeon y deportes en vivo.',
+      more: 'Series originales, películas de estudio, contenido infantil de Nickelodeon y transmisiones deportivas en vivo como fútbol, tenis y combate.',
+      official: {
+        specs: ['Full HD 1080p y 4K UHD en títulos seleccionados', 'Transmisiones deportivas en vivo (CONMEBOL Sudamericana y más)', 'Contenido de Paramount Pictures, Showtime, MTV y Nickelodeon'],
+        devices: 'Smart TV, Apple TV, Android TV, Chromecast, Fire TV, web, iOS y Android.'
+      },
+      hot: {t: 'Yellowjackets – Temporada 4 (final)', d: 'Regresa el 20 de noviembre con su última temporada. El 21 se juega la final de la Sudamericana.', yt: 'zDFHivyECDU'},
+      top5: [
+        {title: 'Yellowjackets (T4)', genre: 'Suspenso psicológico', tag: 'Estreno final', yt: 'zDFHivyECDU'},
+        {title: 'CONMEBOL Sudamericana', genre: 'Fútbol en vivo', tag: 'En vivo', q: 'CONMEBOL Sudamericana Paramount Plus promo'},
+        {title: 'Tulsa King', genre: 'Drama criminal', tag: 'Top 3', q: 'Tulsa King trailer oficial Paramount Plus'},
+        {title: 'Lioness', genre: 'Acción · Espionaje', tag: 'Tendencia', q: 'Special Ops Lioness trailer oficial Paramount Plus'},
+        {title: 'Nickelodeon Kids', genre: 'Paw Patrol y Bob Esponja', tag: 'Familiar', q: 'Paw Patrol trailer oficial Nickelodeon'}
+      ]
+    },
+    'Universal+': {
+      one: 'Series policiales, dramas médicos y lo mejor de Universal y NBC.',
+      more: 'Series policiales y médicas, comedias y documentales, con estrenos exclusivos y programas de NBC como Saturday Night Live.',
+      official: {
+        specs: ['Canales en vivo y catálogo On Demand en Full HD', 'Estrenos simultáneos con Estados Unidos de franquicias NBCUniversal', 'Audio original con subtítulos en español y doblaje latino'],
+        devices: 'Smart TV, Apple TV, Android TV, Chromecast, web, iOS y Android.'
+      },
+      hot: {t: 'One Chicago – Nuevas temporadas', d: 'Desde el 2 de noviembre se estrenan nuevas temporadas de la franquicia. También llega la temporada 52 de SNL.', yt: '6Y9_grrt0UA'},
+      top5: [
+        {title: 'One Chicago (Nuevas Temp.)', genre: 'Franquicia oficial', tag: 'N.º 1 Universal+', yt: '6Y9_grrt0UA'},
+        {title: 'Chicago Fire', genre: 'Acción · Drama', tag: 'Top 2', q: 'Chicago Fire trailer oficial Universal Plus'},
+        {title: 'Chicago P.D.', genre: 'Policial · Crimen', tag: 'Top 3', q: 'Chicago PD trailer oficial Universal Plus'},
+        {title: 'La Ley y el Orden: UVE', genre: 'Clásico policial', tag: 'Favorita', q: 'La Ley y el Orden UVE trailer Universal Plus'},
+        {title: 'Saturday Night Live (T52)', genre: 'Comedia · Show en vivo', tag: 'Estreno', q: 'Saturday Night Live Season 52 trailer NBC'}
+      ]
+    },
+    'Apple TV+ Premium con MLS': {
+      one: 'Producciones Apple Original premiadas y toda la temporada de la MLS en vivo.',
+      more: 'Series y películas exclusivas de Apple Originals en 4K HDR con Dolby Atmos, más todos los partidos de la Major League Soccer en vivo.',
+      official: {
+        specs: ['4K Dolby Vision y HDR10+ con bitrate superior', 'Sonido espacial Dolby Atmos en todos los Apple Originals', 'MLS Season Pass incluido: todos los partidos en vivo sin bloqueos'],
+        devices: 'Apple TV, iPhone, iPad, Mac, Smart TV Samsung/LG/Sony, Roku, PlayStation y web.'
+      },
+      hot: {t: 'MLS Season Pass + Severance', d: 'Viví todos los partidos de Messi en la MLS y las series originales más premiadas.', q: 'Severance Apple TV Plus official trailer'},
+      top5: [
+        {title: 'MLS Season Pass en vivo', genre: 'Deportes · Fútbol', tag: 'En vivo', q: 'MLS Season Pass Apple TV trailer'},
+        {title: 'Severance (Separación)', genre: 'Thriller · Ciencia ficción', tag: 'N.º 1 Apple TV+', q: 'Severance Season 2 official trailer Apple TV'},
+        {title: 'Ted Lasso', genre: 'Comedia · Deporte', tag: 'Multi-Emmy', q: 'Ted Lasso official trailer Apple TV'},
+        {title: 'Silo', genre: 'Ciencia ficción · Misterio', tag: 'Tendencia', q: 'Silo Season 2 official trailer Apple TV'},
+        {title: 'The Morning Show', genre: 'Drama', tag: 'Top 5', q: 'The Morning Show official trailer Apple TV'}
+      ]
+    },
+    'ViX Premium': {
+      one: 'Series, películas, novelas y entretenimiento en español.',
+      more: 'Producciones originales, novelas, películas, deportes y contenidos latinoamericanos.',
+      official: {
+        specs: ['Series y películas originales en español en HD', 'Fútbol en vivo (Liga MX y torneos internacionales)', 'Canales en vivo y catálogo on-demand sin anuncios'],
+        devices: 'Smart TV, Apple TV, Roku, Fire TV, Chromecast, web, iOS y Android.'
+      },
+      hot: {t: 'Historias en español', d: 'Elegí entre novelas, series, películas y entretenimiento latino.', q: 'ViX Premium series y peliculas trailer oficial'},
+      top5: [
+        {title: 'El Gallo de Oro', genre: 'Drama musical', tag: 'Top 1 ViX', q: 'El Gallo de Oro trailer oficial ViX'},
+        {title: 'La Mujer del Diablo', genre: 'Suspenso · Drama', tag: 'Tendencia', q: 'La Mujer del Diablo trailer oficial ViX'},
+        {title: 'Liga MX en vivo', genre: 'Fútbol mexicano', tag: 'Deportes', q: 'Liga MX en vivo por ViX'},
+        {title: 'María Félix: La Doña', genre: 'Biografía', tag: 'Destacada', q: 'Maria Felix La Dona trailer oficial ViX'},
+        {title: 'Cine en español', genre: 'Películas y comedias', tag: 'Clásicos', q: 'ViX peliculas originales trailer'}
+      ]
+    },
+    'Viki Rakuten': {
+      one: 'K-Dramas, series asiáticas y programas exclusivos con subtítulos en español.',
+      more: 'Acceso completo a Viki Pass con dramas coreanos, chinos y japoneses en HD y sin anuncios.',
+      official: {
+        specs: ['Streaming en HD sin anuncios y acceso anticipado a episodios', 'Subtítulos en español creados por la comunidad global de Viki', 'Modo Aprendizaje con subtítulos duales simultáneos'],
+        devices: 'Smart TV, Apple TV, Chromecast, Roku, web, iOS y Android.'
+      },
+      hot: {t: 'K-Dramas sin anuncios', d: 'Estrenos simultáneos desde Corea del Sur con subtítulos en español.'}
+    },
+    'CapCut': {
+      one: 'Herramientas creativas para editar videos y crear contenido.',
+      more: 'Funciones de edición, efectos, subtítulos automáticos y recursos Pro de CapCut.',
+      official: {
+        specs: ['Exportación en 4K 60fps sin marca de agua', 'Subtítulos automáticos con IA, eliminación de fondo y seguimiento de cámara', 'Biblioteca completa de efectos, transiciones, fuentes y plantillas Pro'],
+        devices: 'iOS, Android, Windows, macOS y editor web sincronizado en la nube.'
+      },
+      hot: {t: 'Edición de video Pro', d: 'Plantillas, subtítulos automáticos y exportación en alta calidad.'}
+    },
+    'ChatGPT': {
+      one: 'Asistente de inteligencia artificial para estudiar, crear y trabajar.',
+      more: 'Herramientas avanzadas de IA para conversar, redactar, analizar documentos y generar ideas.',
+      official: {
+        specs: ['Acceso prioritario a los modelos más avanzados de OpenAI', 'Análisis de archivos, imágenes, generación visual y búsqueda web en tiempo real', 'Modo de voz avanzado y GPTs personalizados'],
+        devices: 'Web, app oficial de escritorio (macOS / Windows), iOS y Android.'
+      },
+      hot: {t: 'Asistencia con IA', d: 'Ideas, aprendizaje y productividad diaria.'}
+    },
+    'Perplexity Premium': {
+      one: 'Motor de respuestas con IA y citas verificadas en tiempo real.',
+      more: 'Investigación profunda con múltiples modelos de IA y análisis de documentos.',
+      official: {
+        specs: ['Búsquedas Pro ilimitadas con fuentes citadas en tiempo real', 'Selector de modelos (GPT, Claude, Sonar) y modo Deep Research', 'Carga y análisis ilimitado de PDFs e imágenes'],
+        devices: 'Web, macOS, Windows, iOS y Android.'
+      },
+      hot: {t: 'Investigación con fuentes', d: 'Respuestas precisas respaldadas en tiempo real.'}
+    },
+    'YouTube Premium': {
+      one: 'Videos y música en YouTube con beneficios Premium.',
+      more: 'Experiencia Premium de YouTube con reproducción en segundo plano, descargas y contenido sin anuncios.',
+      official: {
+        specs: ['Videos sin anuncios y reproducción en segundo plano con pantalla bloqueada', 'Incluye suscripción completa a YouTube Music Premium', 'Descargas offline y tasa de bits mejorada 1080p Premium'],
+        devices: 'Smart TV, consolas, PC, Mac, iOS y Android.'
+      },
+      hot: {t: 'Sin interrupciones', d: 'Disfrutá de YouTube y YouTube Music Premium.'}
+    },
+    'Spotify Premium': {
+      one: 'Música, podcasts y reproducción Premium.',
+      more: 'Escuchá música sin anuncios, con saltos ilimitados y descargas offline en Spotify Premium.',
+      official: {
+        specs: ['Música a la carta sin anuncios y saltos ilimitados', 'Calidad de audio muy alta (hasta 320 kbps) y descargas offline', 'Sesiones grupales Jam y listas personalizadas con IA'],
+        devices: 'iOS, Android, Windows, macOS, Smart TV, PlayStation, Xbox y CarPlay.'
+      },
+      hot: {t: 'Tu música sin límites', d: 'Música y podcasts en alta calidad.'}
+    },
+    'Deezer': {
+      one: 'Streaming musical con sonido HiFi FLAC sin pérdida y Flow personalizado.',
+      more: 'Millones de canciones, letras sincronizadas y audio de alta fidelidad.',
+      official: {
+        specs: ['Audio HiFi FLAC sin pérdida (16-bit / 44.1 kHz)', 'Algoritmo Flow que adapta la música a tu estado de ánimo', 'SongCatcher integrado y descargas para escuchar sin conexión'],
+        devices: 'iOS, Android, escritorio, Chromecast, Sonos y sistemas de audio HiFi.'
+      },
+      hot: {t: 'Sonido HiFi FLAC', d: 'Calidad de estudio en tus canciones favoritas.'}
+    },
+    'Surfshark VPN': {
+      one: 'Navegación privada, cifrada y acceso global sin restricciones.',
+      more: 'Protección de privacidad con servidores de alta velocidad en más de 100 países.',
+      official: {
+        specs: ['Más de 3.200 servidores RAM-only en 100 países', 'Bloqueador CleanWeb contra anuncios, rastreadores y malware', 'Protocolos WireGuard, OpenVPN e IKEv2 de máxima velocidad'],
+        devices: 'Windows, macOS, Linux, iOS, Android, Apple TV, Fire TV y navegadores.'
+      },
+      hot: {t: 'Privacidad total', d: 'Conexión segura y veloz en todos tus equipos.'}
+    },
+    'Flujo TV': {
+      one: 'Televisión en vivo, deportes, películas y series en una sola app.',
+      more: 'Canales en vivo de Argentina y Latinoamérica, eventos deportivos y contenido on-demand.',
+      official: {
+        specs: ['Canales en vivo de deportes, noticias, cine y entretenimiento', 'Guía de programación en tiempo real y catálogo VOD integrado', 'Activación rápida con soporte técnico incluido'],
+        devices: 'Android TV, TV Box, Fire TV Stick, celulares y tablets Android.'
+      },
+      hot: {t: 'TV en vivo y deportes', d: 'Todo el entretenimiento y fútbol en un solo lugar.'}
+    },
+    'Stella TV': {
+      one: 'Plataforma de TV digital con canales en vivo, estrenos y deportes.',
+      more: 'Grilla completa de canales en HD/FHD y catálogo de películas y series.',
+      official: {
+        specs: ['Canales en vivo en HD y Full HD con baja latencia', 'Sección de películas y series actualizadas semanalmente', 'Interfaz ágil optimizada para control remoto'],
+        devices: 'Android TV, Google TV, TV Box, Fire Stick y smartphones Android.'
+      },
+      hot: {t: 'Grilla completa HD', d: 'Canales en vivo y catálogo on-demand.'}
+    },
+    'PS Next': {
+      one: 'TV digital y entretenimiento multipantalla con activación inmediata.',
+      more: 'Canales en vivo, programación deportiva y contenido bajo demanda.',
+      official: {
+        specs: ['Señales en vivo nacionales e internacionales en HD', 'Catálogo de cine y series bajo demanda sin cortes', 'Compatibilidad amplia con dispositivos Android'],
+        devices: 'Android TV, TV Box, Fire TV, tablets y celulares Android.'
+      },
+      hot: {t: 'Entretenimiento sin límites', d: 'Canales en vivo y estrenos desde cualquier pantalla.'}
+    },
+    'Canva Pro': {
+      one: 'Herramientas de diseño y creación de contenido con Canva Pro.',
+      more: 'Consultá por planes disponibles, características y opciones de acceso.',
+      official: {
+        specs: ['Más de 100 millones de fotos, videos, vectores y plantillas Premium', 'Kit de Marca, Redimensión Mágica y Quitafondos en un clic', 'Herramientas de Estudio Mágico con IA y 1 TB de almacenamiento en la nube'],
+        devices: 'Web, Windows, macOS, iOS y Android.'
+      },
+      hot: {t: 'Diseñá con Canva Pro', d: 'Consultá planes y disponibilidad por WhatsApp.'}
+    }
+  };
+
+  /* ---------- PRECIOS Y LOS 16 COMBOS EXACTOS ---------- */
+  var P = {'Netflix':8500,'Disney+':7500,'Prime Video':5000,'Paramount+':5000,'HBO Max':5000,'Universal+':5000,'ViX Premium':5000,'CapCut':8900,'ChatGPT':15000,'YouTube Premium':4500,'Spotify Premium':4500,'Apple TV+ Premium con MLS':5000,'Perplexity Premium':5000,'Deezer':5000,'Surfshark VPN':5000,'Viki Rakuten':5000,'Flujo TV':9000,'Stella TV':9000,'PS Next':9000};
+  var PCT = {2:0.10, 3:0.20, 4:0.20, 5:0.25, 6:0.25};
+  var DEF = [
+    ['d1','Dúo Peli & Serie',['Prime Video','HBO Max']],
+    ['d2','Dúo Premium',['Netflix','Disney+']],
+    ['d3','Dúo Maratón',['Netflix','HBO Max']],
+    ['d4','Dúo Familiar',['Disney+','Paramount+']],
+    ['t1','Trío Maratón',['Prime Video','Paramount+','HBO Max']],
+    ['t2','Trío Estrenos',['Netflix','Prime Video','HBO Max']],
+    ['t3','Trío Familiar',['Netflix','Disney+','Paramount+']],
+    ['c1','Cuarteto Top',['Netflix','Disney+','Prime Video','HBO Max']],
+    ['c2','Cuarteto Ahorro',['Prime Video','Paramount+','HBO Max','Universal+']],
+    ['c3','Cuarteto Series',['Netflix','Prime Video','Paramount+','HBO Max']],
+    ['q1','Quinteto Sin Netflix',['Disney+','Prime Video','Paramount+','HBO Max','Universal+']],
+    ['q2','Quinteto Sin Disney+',['Netflix','Prime Video','Paramount+','HBO Max','Universal+']],
+    ['q3','Quinteto Sin Universal+',['Netflix','Disney+','Prime Video','Paramount+','HBO Max']],
+    ['pase','Pase Total (6 plataformas)',['Netflix','Disney+','Prime Video','Paramount+','HBO Max','Universal+']],
+    ['vix-duo','Dúo Latino',['ViX Premium','Prime Video']],
+    ['vix-trio','Trío Latino',['ViX Premium','Netflix','HBO Max']]
+  ];
+
+  var combos = [];
+  var singles = [];
+
+  function buildCatalog(){
+    combos = DEF.map(function(d){
+      var reg = d[2].reduce(function(a,n){ return a + P[n]; }, 0), pct = PCT[d[2].length];
+      return {id:d[0], name:d[1], items:d[2], reg:reg, pct:pct, price:Math.round(reg * (1 - pct))};
+    });
+    singles = Object.keys(P).map(function(n){
+      return {
+        id: BRANDS[n].k,
+        name: n,
+        price: P[n],
+        category: BRANDS[n].category || 'Otros servicios',
+        catKey: BRANDS[n].cat || 'streaming'
+      };
+    }).concat([{
+      id: 'canva',
+      name: 'Canva Pro',
+      price: null,
+      consult: true,
+      category: 'Otros servicios',
+      catKey: 'ia'
+    }]);
+  }
+  buildCatalog();
+
+  /* ---------- BUSCADOR UNIVERSAL INTELIGENTE ---------- */
+  var LOCAL_TITLES_DB = [
+    {title: 'El juego del calamar', alt: 'squid game el juego de calamar calamar', service: 'Netflix', type: 'Serie'},
+    {title: 'Stranger Things', alt: 'stranger tings estrenger tings stranger thing', service: 'Netflix', type: 'Serie'},
+    {title: 'La casa de papel', alt: 'money heist casa de papel', service: 'Netflix', type: 'Serie'},
+    {title: 'Merlina (Wednesday)', alt: 'wednesday wensday wendsday merlina', service: 'Netflix', type: 'Serie'},
+    {title: 'Dark', alt: 'darc', service: 'Netflix', type: 'Serie'},
+    {title: 'Breaking Bad', alt: 'breking bad breaking bat brakin bad', service: 'Netflix', type: 'Serie'},
+    {title: 'Better Call Saul', alt: 'beter call saul better col saul', service: 'Netflix', type: 'Serie'},
+    {title: 'Black Mirror', alt: 'blak mirror black miror', service: 'Netflix', type: 'Serie'},
+    {title: 'Peaky Blinders', alt: 'pikiblinders piki blinders picky blinders peaky blinder', service: 'Netflix', type: 'Serie'},
+    {title: 'Bridgerton', alt: 'brigerton bridgeton', service: 'Netflix', type: 'Serie'},
+    {title: 'El Eternauta', alt: 'eternauta', service: 'Netflix', type: 'Serie'},
+    {title: 'Envidiosa', alt: 'envidosa', service: 'Netflix', type: 'Serie'},
+    {title: 'Cien años de soledad', alt: '100 anos de soledad', service: 'Netflix', type: 'Serie'},
+    {title: 'Senna', alt: 'sena ayrton senna', service: 'Netflix', type: 'Serie'},
+    {title: 'Palomas negras', alt: 'black doves palomas negra', service: 'Netflix', type: 'Serie'},
+    {title: 'Cobra Kai', alt: 'kobra kai cobra kay', service: 'Netflix', type: 'Serie'},
+    {title: 'The Witcher', alt: 'wicher the wicher witcher', service: 'Netflix', type: 'Serie'},
+    {title: 'Arcane', alt: 'arkane arcein', service: 'Netflix', type: 'Serie'},
+    {title: 'The Walking Dead', alt: 'walking dead the walkin dead', service: 'Netflix', type: 'Serie'},
+    {title: 'The Crown', alt: 'the crom crown', service: 'Netflix', type: 'Serie'},
+    {title: 'You', alt: 'iu', service: 'Netflix', type: 'Serie'},
+    {title: 'The Mandalorian', alt: 'mandalorian mandaloriano', service: 'Disney+', type: 'Serie'},
+    {title: 'Loki', alt: 'loky', service: 'Disney+', type: 'Serie'},
+    {title: 'Daredevil: Born Again', alt: 'dardevil daredevil', service: 'Disney+', type: 'Serie'},
+    {title: 'VisionQuest', alt: 'vision quest', service: 'Disney+', type: 'Serie'},
+    {title: 'Los Simpson', alt: 'the simpsons simpson', service: 'Disney+', type: 'Serie'},
+    {title: 'El Oso (The Bear)', alt: 'the bear el oso', service: 'Disney+', type: 'Serie'},
+    {title: 'IntensaMente 2', alt: 'inside out 2 intensamente', service: 'Disney+', type: 'Película'},
+    {title: 'Deadpool & Wolverine', alt: 'deadpool wolverine deadpul', service: 'Disney+', type: 'Película'},
+    {title: 'Spider-Man', alt: 'spiderman espiderman hombre arana', service: 'Disney+', type: 'Película'},
+    {title: 'Avengers (Los Vengadores)', alt: 'avengers vengadores avenger', service: 'Disney+', type: 'Película'},
+    {title: 'Star Wars', alt: 'star wars guerra de las galaxias', service: 'Disney+', type: 'Saga'},
+    {title: 'Moana 2', alt: 'moana vaiana', service: 'Disney+', type: 'Película'},
+    {title: 'Grey’s Anatomy', alt: 'greys anatomy grey anatomy', service: 'Disney+', type: 'Serie'},
+    {title: 'The Boys', alt: 'the bois de boys boys', service: 'Prime Video', type: 'Serie'},
+    {title: 'Los anillos de poder', alt: 'rings of power señor de los anillos', service: 'Prime Video', type: 'Serie'},
+    {title: 'Fallout', alt: 'falout fall out', service: 'Prime Video', type: 'Serie'},
+    {title: 'Reacher', alt: 'richer reacher', service: 'Prime Video', type: 'Serie'},
+    {title: 'Invencible', alt: 'invincible invencible', service: 'Prime Video', type: 'Serie'},
+    {title: 'Culpa Mía / Culpa Tuya', alt: 'culpa mia culpa tuya', service: 'Prime Video', type: 'Película'},
+    {title: 'The Last of Us', alt: 'the last of as last of us', service: 'HBO Max', type: 'Serie'},
+    {title: 'La casa del dragón (House of the Dragon)', alt: 'house of the dragon casa del dragon', service: 'HBO Max', type: 'Serie'},
+    {title: 'Juego de tronos (Game of Thrones)', alt: 'game of thrones game of trons juego de tronos', service: 'HBO Max', type: 'Serie'},
+    {title: 'Euphoria', alt: 'euforia eufhoria', service: 'HBO Max', type: 'Serie'},
+    {title: 'The White Lotus', alt: 'white lotus wait lotus', service: 'HBO Max', type: 'Serie'},
+    {title: 'El Pingüino', alt: 'the penguin pinguino', service: 'HBO Max', type: 'Serie'},
+    {title: 'Succession', alt: 'sucesion sucession', service: 'HBO Max', type: 'Serie'},
+    {title: 'Friends', alt: 'frends friens', service: 'HBO Max', type: 'Serie'},
+    {title: 'Harry Potter (Saga)', alt: 'hary poter harry poter', service: 'HBO Max', type: 'Película'},
+    {title: 'Duna: Parte Dos', alt: 'dune 2 duna', service: 'HBO Max', type: 'Película'},
+    {title: 'La edad dorada', alt: 'the gilded age edad dorada', service: 'HBO Max', type: 'Serie'},
+    {title: 'Yellowjackets', alt: 'yelowjackets yellow jackets', service: 'Paramount+', type: 'Serie'},
+    {title: 'Tulsa King', alt: 'tulsa kin', service: 'Paramount+', type: 'Serie'},
+    {title: 'Yellowstone', alt: 'yelowstone yellow stone', service: 'Paramount+', type: 'Serie'},
+    {title: 'South Park', alt: 'saut park southpark', service: 'Paramount+', type: 'Serie'},
+    {title: 'Bob Esponja', alt: 'spongebob bob esponja', service: 'Paramount+', type: 'Serie'},
+    {title: 'CONMEBOL Sudamericana', alt: 'sudamericana futbol conmebol', service: 'Paramount+', type: 'Deportes'},
+    {title: 'Chicago Fire / One Chicago', alt: 'chicago fire chicago pd one chicago', service: 'Universal+', type: 'Serie'},
+    {title: 'La Ley y el Orden: UVE', alt: 'law and order svu ley y el orden', service: 'Universal+', type: 'Serie'},
+    {title: 'Dr. House', alt: 'house md dr house', service: 'Universal+', type: 'Serie'},
+    {title: 'Severance (Separación)', alt: 'severans separacion severance', service: 'Apple TV+ Premium con MLS', type: 'Serie'},
+    {title: 'Ted Lasso', alt: 'ted laso', service: 'Apple TV+ Premium con MLS', type: 'Serie'},
+    {title: 'Silo', alt: 'silo', service: 'Apple TV+ Premium con MLS', type: 'Serie'},
+    {title: 'MLS / Inter Miami (Messi)', alt: 'mls inter miami messi futbol', service: 'Apple TV+ Premium con MLS', type: 'Deportes'},
+    {title: 'El Gallo de Oro', alt: 'gallo de oro', service: 'ViX Premium', type: 'Serie'},
+    {title: 'Liga MX', alt: 'liga mx futbol mexicano', service: 'ViX Premium', type: 'Deportes'},
+    {title: 'Belleza Verdadera (True Beauty)', alt: 'true beauty belleza verdadera kdrama', service: 'Viki Rakuten', type: 'K-Drama'}
+  ];
+
+  var SERVICE_PHONETIC_ALIASES = {
+    'Netflix': ['neflis', 'netflis', 'netflik', 'netfix', 'netflics', 'net', 'netflixx'],
+    'Disney+': ['disnei', 'disney plus', 'disny', 'disnei plus', 'dizney', 'disneyplus'],
+    'Prime Video': ['praim', 'prime', 'amazon prime', 'amazon praim', 'primevideo', 'praim video'],
+    'HBO Max': ['hbo', 'max', 'ache be o', 'hbo macs', 'hbomax'],
+    'Paramount+': ['paramoun', 'paramount plus', 'paramont', 'paramountplus'],
+    'Universal+': ['universal plus', 'univerzal'],
+    'Apple TV+ Premium con MLS': ['apple tv', 'apel tv', 'apple tv plus', 'mls', 'messi'],
+    'ViX Premium': ['vix', 'bix', 'vix plus'],
+    'Viki Rakuten': ['viki', 'biki', 'rakuten', 'kdrama', 'doramas'],
+    'Spotify Premium': ['espotifai', 'spotifai', 'spoty', 'spotify', 'espotify'],
+    'YouTube Premium': ['yutub', 'youtube', 'iutub', 'youtbe', 'yt premium'],
+    'ChatGPT': ['chat gpt', 'chatgpt', 'gpt', 'chatgepete', 'openai'],
+    'CapCut': ['cap cut', 'capcut', 'kapcut', 'kap cut'],
+    'Perplexity Premium': ['perplexity', 'perplecsity', 'perplexiti'],
+    'Canva Pro': ['canva', 'kanva', 'canba', 'canva pro'],
+    'Deezer': ['dizer', 'deezer', 'diser'],
+    'Surfshark VPN': ['surfshark', 'surf shark', 'vpn'],
+    'Flujo TV': ['flujo', 'flujo tv', 'magis', 'magis tv'],
+    'Stella TV': ['stella', 'stela tv', 'stella tv'],
+    'PS Next': ['ps next', 'psnext', 'playstore tv']
+  };
+
+  /* Normalización fonética español <-> inglés para tolerar errores de escritura */
+  function phoneticEnEs(str){
+    var s = norm(str || '');
+    s = s.replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    return s
+      .replace(/^es([ptck])/g, 's$1')
+      .replace(/\bes([ptck])/g, 's$1')
+      .replace(/ph/g, 'f')
+      .replace(/th/g, 't')
+      .replace(/sh/g, 's')
+      .replace(/ch/g, 'c')
+      .replace(/ck/g, 'k')
+      .replace(/qu/g, 'k')
+      .replace(/q/g, 'k')
+      .replace(/c([ei])/g, 's$1')
+      .replace(/c/g, 'k')
+      .replace(/z/g, 's')
+      .replace(/v/g, 'b')
+      .replace(/w/g, 'u')
+      .replace(/y/g, 'i')
+      .replace(/ll/g, 'i')
+      .replace(/ee/g, 'i')
+      .replace(/ea/g, 'i')
+      .replace(/oo/g, 'u')
+      .replace(/ou/g, 'u')
+      .replace(/ai/g, 'ei')
+      .replace(/ay/g, 'ei')
+      .replace(/h/g, '')
+      .replace(/(.)\1+/g, '$1');
+  }
+
+  /* Distancia Damerau-Levenshtein (soporta transposiciones de teclas como "neflis" / "breking") */
+  function editDistance(a, b){
+    if (a === b) return 0;
+    var la = a.length, lb = b.length;
+    if (!la) return lb;
+    if (!lb) return la;
+    var dp = [];
+    for (var i = 0; i <= la; i++) {
+      dp[i] = [i];
+    }
+    for (var j = 0; j <= lb; j++) {
+      dp[0][j] = j;
+    }
+    for (var i = 1; i <= la; i++) {
+      for (var j = 1; j <= lb; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        var val = Math.min(
+          dp[i - 1][j] + 1,
+          dp[i][j - 1] + 1,
+          dp[i - 1][j - 1] + cost
+        );
+        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) {
+          val = Math.min(val, dp[i - 2][j - 2] + 1);
+        }
+        dp[i][j] = val;
+      }
+    }
+    return dp[la][lb];
+  }
+
+  function similarityScore(queryRaw, candidateRaw){
+    var q = norm(queryRaw).replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    var c = norm(candidateRaw).replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!q || !c) return 0;
+    if (q === c) return 1;
+    if (c.indexOf(q) === 0) return 0.94;
+    if (c.indexOf(q) !== -1 && q.length >= 4) return 0.89;
+
+    var maxLen = Math.max(q.length, c.length);
+    var rawSim = 1 - (editDistance(q, c) / maxLen);
+
+    var pq = phoneticEnEs(q);
+    var pc = phoneticEnEs(c);
+    var phonMax = Math.max(pq.length, pc.length) || 1;
+    var phonSim = (pq && pc) ? (1 - (editDistance(pq, pc) / phonMax)) : 0;
+
+    var qTokens = q.split(' ').filter(function(w){ return w.length >= 2; });
+    var cTokens = c.split(' ').filter(function(w){ return w.length >= 2; });
+    var tokenSim = 0;
+    if (qTokens.length && cTokens.length) {
+      var acc = 0;
+      for (var i = 0; i < qTokens.length; i++) {
+        var bestTok = 0;
+        var qt = qTokens[i];
+        var pqt = phoneticEnEs(qt);
+        for (var j = 0; j < cTokens.length; j++) {
+          var ct = cTokens[j];
+          var pct = phoneticEnEs(ct);
+          var d1 = 1 - (editDistance(qt, ct) / Math.max(qt.length, ct.length));
+          var d2 = (pqt && pct) ? (1 - (editDistance(pqt, pct) / Math.max(pqt.length, pct.length))) : 0;
+          bestTok = Math.max(bestTok, d1, d2 * 0.98);
+        }
+        acc += bestTok;
+      }
+      tokenSim = acc / qTokens.length;
+      if (qTokens.length < cTokens.length) {
+        tokenSim *= 0.93;
+      }
+    }
+
+    return Math.max(rawSim, phonSim * 0.97, tokenSim);
+  }
+
+  var NETWORK_TO_SERVICE = [
+    {keys: ['netflix'], service: 'Netflix'},
+    {keys: ['disney+', 'disney plus', 'disney', 'hulu', 'fx', 'star+', 'marvel', 'pixar'], service: 'Disney+'},
+    {keys: ['amazon', 'prime video', 'mgm+'], service: 'Prime Video'},
+    {keys: ['hbo', 'max', 'warner', 'adult swim', 'cartoon network'], service: 'HBO Max'},
+    {keys: ['paramount+', 'paramount', 'showtime', 'nickelodeon', 'cbs'], service: 'Paramount+'},
+    {keys: ['nbc', 'universal', 'peacock', 'usa network', 'syfy'], service: 'Universal+'},
+    {keys: ['apple tv+', 'apple tv', 'mls'], service: 'Apple TV+ Premium con MLS'},
+    {keys: ['vix', 'televisa', 'univision'], service: 'ViX Premium'},
+    {keys: ['viki', 'tvn', 'jtbc', 'kbs', 'sbs', 'mbc'], service: 'Viki Rakuten'}
+  ];
+
+  function mapNetworkToService(rawText){
+    var n = norm(rawText || '');
+    if (!n) return null;
+    for (var i = 0; i < NETWORK_TO_SERVICE.length; i++) {
+      var entry = NETWORK_TO_SERVICE[i];
+      for (var j = 0; j < entry.keys.length; j++) {
+        if (n.indexOf(entry.keys[j]) !== -1) return entry.service;
+      }
+    }
+    return null;
+  }
+
+  var universalQuery = '';
+  var universalTimer = null;
+  var universalCache = {};
+  var universalState = {loading: false, remoteMatch: null, remoteDidYouMean: null, remoteChecked: false};
+
+  function findMatchingServices(rawQuery){
+    var qNorm = norm(rawQuery);
+    if (!qNorm) return {exact: [], fuzzyService: null};
+
+    var exact = [];
+    var bestFuzzy = null;
+    var bestScore = 0;
+
+    singles.forEach(function(s){
+      var b = BRANDS[s.name] || {};
+      var nName = norm(s.name);
+      var nAlias = norm(b.al || '');
+      var aliases = SERVICE_PHONETIC_ALIASES[s.name] || [];
+
+      if (nName.indexOf(qNorm) !== -1 || nAlias.indexOf(qNorm) !== -1) {
+        exact.push(s);
+        return;
+      }
+
+      var candidates = [s.name].concat(aliases);
+      for (var i = 0; i < candidates.length; i++) {
+        var sc = similarityScore(rawQuery, candidates[i]);
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestFuzzy = {service: s, score: sc, matchedAlias: candidates[i]};
+        }
+      }
+    });
+
+    var fuzzyService = (!exact.length && bestFuzzy && bestFuzzy.score >= 0.64) ? bestFuzzy.service : null;
+    return {exact: exact, fuzzyService: fuzzyService};
+  }
+
+  function findLocalTitle(rawQuery){
+    var qNorm = norm(rawQuery);
+    if (!qNorm || qNorm.length < 3) return {match: null, isFuzzy: false};
+
+    var bestItem = null;
+    var bestScore = 0;
+    var exactFound = null;
+
+    for (var i = 0; i < LOCAL_TITLES_DB.length; i++) {
+      var item = LOCAL_TITLES_DB[i];
+      var tNorm = norm(item.title);
+      if (tNorm === qNorm || (tNorm.indexOf(qNorm) !== -1 && qNorm.length >= 4) || (qNorm.length >= 6 && qNorm.indexOf(tNorm) !== -1)) {
+        exactFound = item;
+        break;
+      }
+
+      var variants = [item.title].concat((item.alt || '').split(/\s{2,}|,/));
+      var altWords = (item.alt || '').trim();
+      if (altWords) variants.push(altWords);
+
+      for (var v = 0; v < variants.length; v++) {
+        var cand = variants[v].trim();
+        if (!cand) continue;
+        var sc = similarityScore(rawQuery, cand);
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestItem = item;
+        }
+      }
+    }
+
+    if (exactFound) {
+      var needsCorrection = norm(exactFound.title).indexOf(qNorm) === -1;
+      return {match: exactFound, isFuzzy: needsCorrection};
+    }
+
+    if (bestItem && bestScore >= 0.63) {
+      return {match: bestItem, isFuzzy: true};
+    }
+
+    return {match: null, isFuzzy: false};
+  }
+
+  function searchOnlineMedia(rawQuery){
+    var clean = rawQuery.trim();
+    var qKey = norm(clean);
+    if (!clean || clean.length < 3) return;
+
+    if (universalCache[qKey] !== undefined) {
+      var cached = universalCache[qKey];
+      universalState.loading = false;
+      universalState.remoteMatch = cached ? cached.match : null;
+      universalState.remoteDidYouMean = cached ? cached.didYouMean : null;
+      universalState.remoteChecked = true;
+      renderUniversalSearch();
+      return;
+    }
+
+    universalState.loading = true;
+    universalState.remoteMatch = null;
+    universalState.remoteDidYouMean = null;
+    universalState.remoteChecked = false;
+    renderUniversalSearch();
+
+    /* 1. Autocompletado / Corrección ortográfica en Wikipedia (ES + EN) */
+    var pOpenSearchEn = fetch('https://en.wikipedia.org/w/api.php?action=opensearch&search=' + encodeURIComponent(clean) + '&limit=4&namespace=0&format=json&origin=*')
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .catch(function(){ return null; });
+
+    var pOpenSearchEs = fetch('https://es.wikipedia.org/w/api.php?action=opensearch&search=' + encodeURIComponent(clean) + '&limit=4&namespace=0&format=json&origin=*')
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .catch(function(){ return null; });
+
+    /* 2. Búsqueda de series/películas en TVMaze (soporta fuzzy nativo) */
+    var pTvMaze = fetch('https://api.tvmaze.com/search/shows?q=' + encodeURIComponent(clean))
+      .then(function(res){ return res.ok ? res.json() : []; })
+      .catch(function(){ return []; });
+
+    Promise.all([pOpenSearchEn, pOpenSearchEs, pTvMaze]).then(function(results){
+      if (norm(universalQuery.trim()) !== qKey) return;
+
+      var osEn = results[0];
+      var osEs = results[1];
+      var tvResults = results[2] || [];
+
+      var suggestedTitles = [];
+      if (osEn && Array.isArray(osEn[1])) suggestedTitles = suggestedTitles.concat(osEn[1]);
+      if (osEs && Array.isArray(osEs[1])) suggestedTitles = suggestedTitles.concat(osEs[1]);
+
+      var didYouMeanTitle = null;
+      var bestSuggestScore = 0;
+      for (var s = 0; s < suggestedTitles.length; s++) {
+        var candTitle = String(suggestedTitles[s] || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+        if (!candTitle) continue;
+        var sc = similarityScore(clean, candTitle);
+        if (sc > bestSuggestScore && norm(candTitle) !== qKey) {
+          bestSuggestScore = sc;
+          didYouMeanTitle = candTitle;
+        }
+      }
+
+      /* Verificar si la sugerencia corregida coincide con nuestro catálogo local */
+      var correctedLocal = didYouMeanTitle ? findLocalTitle(didYouMeanTitle) : {match: null};
+      var found = correctedLocal.match ? {
+        title: correctedLocal.match.title,
+        service: correctedLocal.match.service,
+        source: 'Catálogo verificado',
+        isFuzzy: true
+      } : null;
+
+      /* Si no estaba en local, revisar resultados de TVMaze */
+      if (!found) {
+        for (var i = 0; i < Math.min(tvResults.length, 5); i++) {
+          var show = tvResults[i] && tvResults[i].show;
+          if (!show) continue;
+          var channelName = (show.webChannel && show.webChannel.name) || (show.network && show.network.name) || '';
+          var mapped = mapNetworkToService(channelName);
+          if (mapped) {
+            var isTypo = norm(show.name) !== qKey && norm(show.name).indexOf(qKey) === -1;
+            found = {title: show.name, service: mapped, source: channelName, isFuzzy: isTypo};
+            if (isTypo && !didYouMeanTitle) didYouMeanTitle = show.name;
+            break;
+          }
+        }
+      }
+
+      /* Si aún falta identificar plataforma pero tenemos título sugerido, consultar Wikipedia */
+      var finalQueryForWiki = didYouMeanTitle || clean;
+      fetch('https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(finalQueryForWiki + ' serie película streaming') + '&utf8=&format=json&origin=*')
+        .then(function(res){ return res.ok ? res.json() : null; })
+        .catch(function(){ return null; })
+        .then(function(wikiData){
+          if (norm(universalQuery.trim()) !== qKey) return;
+
+          if (!found && wikiData && wikiData.query && Array.isArray(wikiData.query.search)) {
+            var hits = wikiData.query.search;
+            for (var k = 0; k < Math.min(hits.length, 4); k++) {
+              var snippetClean = String(hits[k].snippet || '').replace(/<[^>]*>/g, ' ');
+              var mappedWiki = mapNetworkToService(snippetClean);
+              if (mappedWiki) {
+                var cleanHitTitle = hits[k].title.replace(/\s*\([^)]*\)\s*$/, '');
+                var isWikiTypo = norm(cleanHitTitle) !== qKey && norm(cleanHitTitle).indexOf(qKey) === -1;
+                found = {
+                  title: didYouMeanTitle || cleanHitTitle,
+                  service: mappedWiki,
+                  source: 'Internet',
+                  isFuzzy: isWikiTypo || !!didYouMeanTitle
+                };
+                if (!didYouMeanTitle && isWikiTypo) didYouMeanTitle = cleanHitTitle;
+                break;
+              }
+            }
+          }
+
+          var validDidYouMean = (didYouMeanTitle && bestSuggestScore >= 0.56) ? didYouMeanTitle : (found && found.isFuzzy ? found.title : null);
+          universalCache[qKey] = {match: found, didYouMean: validDidYouMean};
+          universalState.loading = false;
+          universalState.remoteMatch = found;
+          universalState.remoteDidYouMean = validDidYouMean;
+          universalState.remoteChecked = true;
+          renderUniversalSearch();
+        });
+    });
+  }
+
+  function renderUniversalSearch(){
+    var container = $('universal-search-results');
+    var clearBtn = $('universal-q-clear');
+    if (!container) return;
+
+    var raw = universalQuery.trim();
+    var qNorm = norm(raw);
+    if (clearBtn) clearBtn.classList.toggle('hidden', !raw.length);
+
+    if (!raw) {
+      container.innerHTML = '';
+      return;
+    }
+
+    var svcSearch = findMatchingServices(raw);
+    var serviceMatches = svcSearch.exact.length ? svcSearch.exact : (svcSearch.fuzzyService ? [svcSearch.fuzzyService] : []);
+    var localRes = findLocalTitle(raw);
+    var mediaMatch = localRes.match || (universalState.remoteMatch || null);
+
+    /* Determinar sugerencia "Quizás quisiste decir" */
+    var didYouMeanText = null;
+    if (svcSearch.fuzzyService && !svcSearch.exact.length) {
+      didYouMeanText = svcSearch.fuzzyService.name;
+    } else if (localRes.match && localRes.isFuzzy) {
+      didYouMeanText = localRes.match.title;
+    } else if (universalState.remoteDidYouMean) {
+      didYouMeanText = universalState.remoteDidYouMean;
+    }
+
+    var html = '<div class="search-result-panel rounded-2xl bg-[var(--surface)] border border-[var(--hairline-strong)] p-4 shadow-sm space-y-3.5">';
+
+    /* Banner destacado: Quizás quisiste decir */
+    if (didYouMeanText && norm(didYouMeanText) !== qNorm) {
+      html +=
+        '<div class="rounded-xl bg-[var(--surface-alt)] border border-[var(--hairline-strong)] px-3.5 py-2.5 flex items-center justify-between gap-2">' +
+          '<p class="text-[12.5px] text-[var(--text-sec)] leading-snug">' +
+            'Quizás quisiste decir: ' +
+            '<button type="button" data-quick-search="' + didYouMeanText.replace(/"/g, '&quot;') + '" class="font-bold text-[var(--blue)] hover:underline">' +
+              '“' + didYouMeanText + '”' +
+            '</button>' +
+          '</p>' +
+          '<button type="button" data-quick-search="' + didYouMeanText.replace(/"/g, '&quot;') + '" class="shrink-0 text-[11px] font-semibold text-[var(--blue)] px-2.5 py-1 rounded-full bg-[var(--blue-soft)]">Aplicar</button>' +
+        '</div>';
+    }
+
+    if (mediaMatch) {
+      var targetSvc = singles.filter(function(s){ return s.name === mediaMatch.service; })[0];
+      if (targetSvc) {
+        var priceStr = targetSvc.consult ? 'precio a consultar' : fmt(targetSvc.price);
+        html +=
+          '<div class="rounded-xl bg-[var(--blue-soft)] border border-[var(--hairline-strong)] p-3.5 flex flex-col gap-3">' +
+            '<div class="flex items-start gap-2.5">' +
+              '<div class="service-row-icon w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--hairline)] grid place-items-center shrink-0 mt-0.5">' + img(targetSvc.name, false) + '</div>' +
+              '<div class="min-w-0 flex-1">' +
+                '<span class="inline-block text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--blue)]">Dónde ver · Resultado encontrado</span>' +
+                '<p class="text-[14px] font-semibold text-[var(--text)] mt-0.5 leading-snug">' +
+                  'Mirá, <span class="text-[var(--blue)]">“' + mediaMatch.title + '”</span> lo podés ver en <strong>' + targetSvc.name + '</strong> por <strong class="tabular">' + priceStr + '</strong>.' +
+                '</p>' +
+                (hasProfileDiscount(targetSvc.name)
+                  ? '<p class="text-[11.5px] text-[var(--green)] mt-0.5">2 perfiles por ' + fmt(targetSvc.price + profileUnitPrice(targetSvc.name, 2)) + ' · Entrega inmediata</p>'
+                  : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-end gap-2">' +
+              '<button type="button" data-svc="' + targetSvc.id + '" class="rounded-full px-3.5 py-1.5 text-[12px] font-medium bg-[var(--surface)] border border-[var(--hairline)] text-[var(--text)] hover:border-[var(--blue)] transition">Ver ficha</button>' +
+              (targetSvc.consult
+                ? '<button type="button" data-canva-consult="1" class="btn-apple-primary rounded-full px-4 py-1.5 text-[12px] font-semibold">Consultar</button>'
+                : '<button type="button" data-s="' + targetSvc.id + '" class="btn-apple-primary rounded-full px-4 py-1.5 text-[12px] font-semibold">+ Agregar perfil</button>') +
+            '</div>' +
+          '</div>';
+      }
+    } else if (universalState.loading) {
+      html +=
+        '<div class="flex items-center gap-2.5 text-[13px] text-[var(--text-sec)] py-1">' +
+          '<span class="search-pulse-dot"></span>' +
+          '<span>Corrigiendo y buscando “' + raw + '” en catálogos de streaming…</span>' +
+        '</div>';
+    }
+
+    if (serviceMatches.length) {
+      html +=
+        '<div>' +
+          '<p class="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[var(--text-sec)] mb-2">Servicios recomendados</p>' +
+          '<div class="divide-y divide-[var(--hairline)] border-t border-[var(--hairline)]">' +
+            serviceMatches.slice(0, 4).map(function(s){
+              var info = INFO[s.name] || {one: 'Servicio digital disponible.'};
+              return '<div class="py-2.5 flex items-center justify-between gap-2.5">' +
+                '<div class="flex items-center gap-2.5 min-w-0 flex-1">' +
+                  '<div class="service-row-icon w-8 h-8 rounded-lg bg-[var(--surface-alt)] border border-[var(--hairline)] grid place-items-center shrink-0">' + img(s.name, false) + '</div>' +
+                  '<div class="min-w-0 flex-1">' +
+                    '<p class="text-[14px] font-semibold text-[var(--text)] truncate">' + s.name + '</p>' +
+                    '<p class="text-[11.5px] text-[var(--text-sec)] truncate">' + info.one + '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-2 shrink-0">' +
+                  (s.consult
+                    ? '<span class="text-[11.5px] font-medium text-[var(--text-sec)]">Consultar</span>'
+                    : '<span class="sf-display tabular text-[16px] font-bold text-[var(--text)]">' + fmt(s.price) + '</span>') +
+                  (s.consult
+                    ? '<button type="button" data-canva-consult="1" class="btn-apple-primary rounded-full px-3 py-1.5 text-[11.5px]">Consultar</button>'
+                    : '<button type="button" data-s="' + s.id + '" class="btn-apple-primary rounded-full px-3 py-1.5 text-[11.5px]">+ Agregar</button>') +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+    }
+
+    if (!mediaMatch && !serviceMatches.length && !universalState.loading && universalState.remoteChecked) {
+      var fallbackTerm = didYouMeanText || raw;
+      html +=
+        '<div class="flex flex-col gap-2 text-[13px] text-[var(--text-sec)]">' +
+          '<span>No encontramos una plataforma exacta para “' + fallbackTerm + '”. Podés consultarnos directo y te decimos dónde verlo.</span>' +
+          '<a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('¡Hola Misakroos! Quería consultar en qué plataforma puedo ver: ' + fallbackTerm) + '" target="_blank" rel="noopener" class="text-[var(--blue)] font-semibold hover:underline" style="text-decoration:none">Consultar por WhatsApp ›</a>' +
+        '</div>';
+    }
+
+    html += '</div>';
+    container.innerHTML = html;
+  }
+
+  /* ---------- ESTADO GENERAL ---------- */
+  var selC = new Set(), selS = {};
+  var activeDockBrand = 'Netflix';
+  var filterSize = 'all', filterCat = 'all', query = '', bagOpen = false, qvServiceId = null, ytOpen = false;
+  var activeSpySection = 'sec-cartelera';
+
+  function setCountry(next){
+    COUNTRY = next === 'UY' ? 'UY' : 'AR';
+    P = COUNTRY === 'AR'
+      ? {'Netflix':8500,'Disney+':7500,'Prime Video':5000,'Paramount+':5000,'HBO Max':5000,'Universal+':5000,'ViX Premium':5000,'CapCut':8900,'ChatGPT':15000,'YouTube Premium':4500,'Spotify Premium':4500,'Apple TV+ Premium con MLS':5000,'Perplexity Premium':5000,'Deezer':5000,'Surfshark VPN':5000,'Viki Rakuten':5000,'Flujo TV':9000,'Stella TV':9000,'PS Next':9000}
+      : {'Netflix':350,'Disney+':400,'Prime Video':150,'Paramount+':150,'HBO Max':150,'Universal+':150,'ViX Premium':150,'CapCut':350,'ChatGPT':500,'YouTube Premium':200,'Spotify Premium':190,'Apple TV+ Premium con MLS':250,'Perplexity Premium':250,'Deezer':250,'Surfshark VPN':250,'Viki Rakuten':250,'Flujo TV':400,'Stella TV':400,'PS Next':300};
+    buildCatalog();
+    $('c-ar').classList.toggle('active', COUNTRY === 'AR');
+    $('c-uy').classList.toggle('active', COUNTRY === 'UY');
+    var foot = $('footer-legal');
+    if (foot) foot.innerHTML = '© MISAKROOS · Servicios digitales · ' + priceLabel() + ' · Las marcas pertenecen a sus respectivos dueños.';
+    toast(COUNTRY === 'AR' ? 'Moneda: Pesos Argentinos (AR$)' : 'Moneda: Pesos Uruguayos (UY$)');
+    renderAll();
+  }
+
+  function toggleTheme(){
+    var isDark = document.documentElement.classList.toggle('dark');
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    var icon = $('theme-icon');
+    if (icon) icon.innerHTML = '<use href="' + (isDark ? '#sf-sun' : '#sf-moon') + '"/>';
+    var meta = $('meta-theme');
+    if (meta) meta.setAttribute('content', isDark ? '#070B12' : '#F2F5FA');
+  }
+
+  function toggleViewportMode(){
+    var isWide = document.documentElement.classList.toggle('wide-view');
+    var icon = $('viewport-icon');
+    if (icon) icon.innerHTML = '<use href="' + (isWide ? '#sf-phone' : '#sf-desktop') + '"/>';
+    toast(isWide ? 'Vista amplia de escritorio' : 'Vista móvil compacta');
+    window.setTimeout(function(){
+      updateSegPill('filters', 'seg-pill');
+      updateDockIndicator(activeSpySection);
+      updatePlanesCarouselCounter();
+    }, 380);
+  }
+
+  function calc(){
+    var cs = combos.filter(function(c){ return selC.has(c.id); });
+    var ss = [];
+    singles.forEach(function(s){
+      var qty = Math.max(0, Number(selS[s.id] || 0));
+      for (var j = 0; j < qty; j++) {
+        ss.push({id:s.id, name:s.name, price:profileUnitPrice(s.name, j+1), base:s.price, unit:j+1});
+      }
+    });
+    var regular = cs.reduce(function(a,c){ return a + c.reg; }, 0) + ss.reduce(function(a,s){ return a + s.base; }, 0);
+    var total = cs.reduce(function(a,c){ return a + c.price; }, 0) + ss.reduce(function(a,s){ return a + s.price; }, 0);
+    var comboCount = {}, profileCount = {};
+    cs.forEach(function(c){ c.items.forEach(function(i){ comboCount[i] = (comboCount[i] || 0) + 1; }); });
+    ss.forEach(function(s){ profileCount[s.name] = (profileCount[s.name] || 0) + 1; });
+    var dups = Object.keys(profileCount).filter(function(k){ return comboCount[k] && profileCount[k]; });
+    var count = Object.assign({}, comboCount, profileCount);
+    Object.keys(profileCount).forEach(function(k){ count[k] = (comboCount[k] || 0) + profileCount[k]; });
+    return {cs:cs, ss:ss, n:cs.length + ss.length, regular:regular, total:total, saved:regular - total, dups:dups, names:Object.keys(count)};
+  }
+
+  function getUpsell(){
+    var r = calc();
+    if (!r.n) return null;
+    var selected = r.names;
+    var candidates = combos.filter(function(c){
+      return c.items.length > selected.length && selected.every(function(n){ return c.items.indexOf(n) !== -1; });
+    }).sort(function(a,b){
+      if (a.items.length !== b.items.length) return a.items.length - b.items.length;
+      return a.price - b.price;
+    });
+    return candidates.length ? candidates[0] : null;
+  }
+
+  function upsellHTML(inDrawer){
+    var c = getUpsell();
+    if (!c) return '';
+    var r = calc();
+    var extra = c.price - r.total;
+    var extraText = extra > 0 ? 'Por solo ' + fmt(extra) + ' más que tu selección actual' :
+      (extra === 0 ? 'Por el mismo total que tu selección actual' : 'Además, ahorrás ' + fmt(Math.abs(extra)) + ' adicionales');
+
+    if (inDrawer) {
+      return '<div class="p-4 mb-5 rounded-2xl bg-[var(--blue-soft)] border border-[var(--hairline-strong)]">' +
+        '<p class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[var(--blue)]">MEJORA RECOMENDADA</p>' +
+        '<h3 class="sf-display font-bold text-[17px] mt-0.5">¡Podés subir a ' + c.name + '!</h3>' +
+        '<p class="text-[12.5px] text-[var(--text-sec)] mt-1">' + extraText + ' · Incluye ' + c.items.length + ' servicios con ' + Math.round(c.pct*100) + '% OFF (<span class="tabular">' + fmt(c.price) + '</span>).</p>' +
+        '<div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2">' + c.items.map(brandInline).join('<span class="text-[var(--text-ter)]">·</span>') + '</div>' +
+        '<button type="button" data-apply-upsell="' + c.id + '" class="btn-apple-primary w-full rounded-full py-2 mt-3 text-[12.5px] font-semibold">Aplicar este combo (-' + Math.round(c.pct*100) + '%)</button>' +
+      '</div>';
+    }
+
+    return '<div class="p-4 mt-5 rounded-[18px] bg-[var(--blue-soft)] border border-[var(--hairline-strong)]">' +
+      '<div class="flex flex-col gap-3">' +
+        '<div>' +
+          '<p class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[var(--blue)]">FUSIÓN CON AHORRO DISPONIBLE</p>' +
+          '<h3 class="sf-display font-bold text-[18px] mt-0.5">Fusioná tu selección en ' + c.name + '</h3>' +
+          '<p class="text-[12.5px] text-[var(--text-sec)] mt-1">' + extraText + ' · Incluye ' + c.items.length + ' servicios con ' + Math.round(c.pct*100) + '% OFF (<span class="tabular">' + fmt(c.price) + '</span>).</p>' +
+          '<div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2">' + c.items.map(brandInline).join('<span class="text-[var(--text-ter)]">·</span>') + '</div>' +
+        '</div>' +
+        '<button type="button" data-apply-upsell="' + c.id + '" class="btn-apple-primary w-full rounded-full px-4 py-2.5 text-[13px]">Fusionar en combo (-' + Math.round(c.pct*100) + '%)</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ---------- TESTIMONIOS ROTATIVOS ---------- */
+  var socialReviews = [
+    {name:'Ramiro G.', message:'“¡Excelente servicio! Me atendieron enseguida y quedó todo funcionando perfecto.”'},
+    {name:'Carla M.', message:'“Muy buena atención, me tuvieron paciencia y me explicaron todo paso a paso.”'},
+    {name:'Alejandro R.', message:'“En menos de cinco minutos ya tenía todo conectado. Súper rápido, gracias.”'},
+    {name:'Andrés P.', message:'“Se nota la responsabilidad. Me asesoraron muy bien antes de elegir el servicio.”'},
+    {name:'Victoria L.', message:'“La atención fue muy amable y personalizada. Además, tienen precios accesibles.”'},
+    {name:'Lucía F.', message:'“Me acompañaron hasta que quedó todo listo. ¡Muy atentos y recomendables!”'}
+  ];
+  var socialIndex = 0;
+
+  function showReview(idx){
+    var wrap = $('social-quote-wrap');
+    var client = $('social-client');
+    var message = $('social-message');
+    if (!wrap || !client || !message) return;
+    socialIndex = (idx + socialReviews.length) % socialReviews.length;
+    var r = socialReviews[socialIndex];
+    wrap.style.opacity = '0';
+    window.setTimeout(function(){
+      client.textContent = r.name;
+      message.textContent = r.message;
+      wrap.style.opacity = '1';
+    }, 180);
+  }
+
+  /* ---------- INICIALIZACIÓN ---------- */
+  var PHRASES = ['Entrega inmediata', 'Garantía por el tiempo contratado', 'Cuentas originales', 'Todo listo para maratonear'];
+  function initHome(){
+    var h = new Date().getHours();
+    $('greet').textContent = (h >= 5 && h < 12 ? 'Buen día' : h >= 12 && h < 20 ? 'Buenas tardes' : 'Buenas noches') + ' · ¿Qué vemos hoy?';
+    $('wa-help').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('¡Hola Misakroos! Quería hacerles una consulta.');
+    renderDock();
+    renderCarteleraStage(false);
+    var k = 0;
+    $('phrase').textContent = PHRASES[0];
+    window.setInterval(function(){
+      k = (k + 1) % PHRASES.length;
+      $('phrase').textContent = PHRASES[k];
+    }, 3200);
+  }
+
+  /* ---------- BANDA 1: CINTA DE 20 PLATAFORMAS (38x38PX) + CARTELERA & TOP 5 ---------- */
+  var ALL_DOCK_PLATFORMS = Object.keys(BRANDS);
+
+  function renderDock(){
+    var dock = $('platform-dock');
+    if (!dock) return;
+    dock.innerHTML = ALL_DOCK_PLATFORMS.map(function(n){
+      var b = BRANDS[n] || {};
+      var label = b.short || n.replace(' Premium', '');
+      var hasTop5 = !!(INFO[n] && INFO[n].top5 && INFO[n].top5.length);
+      var isActive = hasTop5 && activeDockBrand === n;
+      return '<button type="button" role="tab" aria-selected="' + isActive + '" data-dock-brand="' + n + '" class="dock-pill ' + (isActive ? 'active' : '') + '" title="' + n + '">' +
+        '<span class="dock-squircle">' + img(n, false) + '</span>' +
+        '<span class="dock-label">' + label + '</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderCarteleraStage(animate){
+    var stage = $('cartelera-stage');
+    if (!stage) return;
+
+    var draw = function(){
+      var n = activeDockBrand;
+      var info = INFO[n] || INFO['Netflix'];
+      var brand = BRANDS[n] || {};
+      var svc = singles.filter(function(item){ return item.name === n; })[0];
+      var qty = svc ? Number(selS[svc.id] || 0) : 0;
+      var hasYtId = !!(info.hot && info.hot.yt);
+      var hasSearch = !!(info.hot && info.hot.q);
+      var posterImg = hasYtId ? 'https://i.ytimg.com/vi/' + info.hot.yt + '/hqdefault.jpg' : '';
+
+      var heroVisual =
+        '<div class="hero-poster-frame" style="background:' + (brand.grad || '#12141C') + '">' +
+          (posterImg ? '<img class="poster-bg" src="' + posterImg + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') +
+          '<div class="hero-poster-scrim">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              posterBrand(n) +
+              (svc ? '<span class="tabular text-[12px] font-semibold text-white/95 shrink-0">' + fmt(svc.price) + ' / perfil</span>' : '') +
+            '</div>' +
+            '<div class="w-full">' +
+              '<span class="inline-block text-[10px] font-bold uppercase tracking-[0.12em] text-white/75 mb-1">Estreno destacado</span>' +
+              '<h3 class="sf-display font-bold text-[20px] leading-tight text-white">' + info.hot.t + '</h3>' +
+              '<p class="text-[12.5px] text-white/85 mt-1.5 leading-snug">' + info.hot.d + '</p>' +
+              '<div class="mt-3.5 flex flex-wrap items-center gap-2">' +
+                ((hasYtId || hasSearch)
+                  ? '<button type="button" data-trailer-brand="' + n + '" data-trailer-title="' + info.hot.t + '" data-trailer-yt="' + (info.hot.yt || '') + '" data-trailer-q="' + (info.hot.q || '') + '" class="glass-trailer-btn">' +
+                      '<svg width="11" height="11" viewBox="0 0 24 24"><use href="#sf-play"/></svg>' +
+                      '<span>Ver tráiler</span>' +
+                    '</button>'
+                  : '') +
+                (svc
+                  ? '<button type="button" data-s="' + svc.id + '" class="rounded-full px-3.5 py-2 text-[12px] font-semibold bg-[var(--blue)] text-white hover:opacity-95 transition">' +
+                      (qty > 0 ? 'Sumar otro perfil (' + qty + ')' : '+ Agregar ' + n) +
+                    '</button>'
+                  : '') +
+                (svc
+                  ? '<button type="button" data-svc="' + svc.id + '" class="rounded-full px-2.5 py-1.5 text-[12px] font-medium text-white/90 hover:text-white hover:underline">' +
+                      'Ficha oficial' +
+                    '</button>'
+                  : '') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      var top5Rows = (info.top5 || []).map(function(item, idx){
+        var ytId = item.yt || '';
+        var ytQuery = item.q || (item.title + ' ' + n + ' trailer oficial');
+        return '<div class="top5-row py-3 px-2 flex items-center justify-between gap-2.5">' +
+          '<div class="flex items-baseline gap-2.5 min-w-0 flex-1">' +
+            '<span class="sf-display tabular text-[17px] font-bold text-[var(--text-ter)] w-4 shrink-0">' + (idx + 1) + '</span>' +
+            '<div class="min-w-0 flex-1">' +
+              '<p class="text-[14px] font-semibold text-[var(--text)] truncate">' + item.title + '</p>' +
+              '<p class="text-[11.5px] text-[var(--text-sec)] truncate">' + item.genre + ' · <span class="text-[var(--text-ter)]">' + item.tag + '</span></p>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" data-trailer-brand="' + n + '" data-trailer-title="' + item.title + '" data-trailer-yt="' + ytId + '" data-trailer-q="' + ytQuery + '" class="top5-trailer-btn shrink-0" aria-label="Ver tráiler de ' + item.title + '">' +
+            '<svg width="9" height="9" viewBox="0 0 24 24"><use href="#sf-play"/></svg>' +
+            '<span>Tráiler</span>' +
+          '</button>' +
+        '</div>';
+      }).join('');
+
+      stage.innerHTML =
+        heroVisual +
+        '<div class="mt-5 pt-4 border-t border-[var(--hairline)]">' +
+          '<div class="flex items-center justify-between gap-2 mb-2.5">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="top5-brand-icon shrink-0">' + img(n, false) + '</span>' +
+              '<h4 class="sf-display font-bold text-[16.5px] leading-tight truncate">Top 5 en ' + n + '</h4>' +
+            '</div>' +
+            (svc
+              ? '<button type="button" data-svc="' + svc.id + '" class="shrink-0 inline-flex items-center gap-0.5 text-[12px] font-medium text-[var(--blue)] hover:underline">' +
+                  '<span>Ficha oficial</span>' +
+                  '<svg width="11" height="11" style="stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-chev-right"/></svg>' +
+                '</button>'
+              : '') +
+          '</div>' +
+          '<div class="border-t border-[var(--hairline)]">' + top5Rows + '</div>' +
+        '</div>';
+    };
+
+    if (animate) {
+      stage.classList.add('fading');
+      window.setTimeout(function(){
+        draw();
+        stage.classList.remove('fading');
+      }, 150);
+    } else {
+      draw();
+    }
+  }
+
+  /* ---------- BANDA 4: COMBOS ---------- */
+  var FILTER_OPTIONS = [
+    {val: 'all', label: 'Todos'},
+    {val: '2',   label: '2 · 10%'},
+    {val: '3',   label: '3 · 20%'},
+    {val: '4',   label: '4 · 20%'},
+    {val: '5',   label: '5 · 25%'},
+    {val: '6',   label: '6 · 25%'}
+  ];
+
+  function updateSegPill(containerId, pillId){
+    var bar = $(containerId);
+    var pill = $(pillId);
+    if (!bar || !pill) return;
+    var active = bar.querySelector('.apple-seg-btn.active');
+    if (!active) return;
+    pill.style.width = active.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + (active.offsetLeft - 3) + 'px)';
+  }
+
+  function renderCombos(){
+    var bar = $('filters');
+    if (bar) {
+      bar.innerHTML = '<div id="seg-pill" class="apple-seg-pill"></div>' + FILTER_OPTIONS.map(function(opt){
+        var isAct = String(filterSize) === opt.val;
+        return '<button type="button" role="tab" aria-selected="' + isAct + '" data-f="' + opt.val + '" class="apple-seg-btn ' + (isAct ? 'active' : '') + '">' + opt.label + '</button>';
+      }).join('');
+      updateSegPill('filters', 'seg-pill');
+    }
+
+    var filtered = combos.filter(function(c){
+      return filterSize === 'all' || String(c.items.length) === String(filterSize);
+    });
+
+    $('combos-grid').innerHTML =
+      '<div>' +
+        filtered.map(function(c){
+          var on = selC.has(c.id);
+          var count = c.items.length;
+          var toneClass = count === 2 ? 'combo-tone-2' : (count <= 4 ? 'combo-tone-34' : 'combo-tone-56');
+          return '<article class="editorial-row ' + toneClass + ' py-4 px-2.5 flex flex-col gap-3 ' + (on ? 'row-selected rounded-xl' : '') + '">' +
+            '<div class="min-w-0">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<h3 class="text-[15.5px] font-semibold tracking-[-0.015em] leading-snug">' + c.name + '</h3>' +
+                '<span class="tabular text-[11.5px] font-semibold text-[var(--green)]">' + Math.round(c.pct*100) + '% OFF</span>' +
+                (c.id === 'c1' ? '<span class="text-[11px] font-semibold text-[var(--amber)]">· Más vendido</span>' : '') +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 mt-2">' +
+                c.items.map(brandInline).join('<span class="text-[var(--text-ter)] text-xs">·</span>') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="flex items-center justify-between gap-3 pt-2.5 border-t border-[var(--hairline)]">' +
+              '<div>' +
+                '<div class="flex items-baseline gap-2">' +
+                  '<span class="sf-display tabular text-[20px] font-bold tracking-tight">' + fmt(c.price) + '</span>' +
+                  '<span class="tabular text-[12.5px] text-[var(--text-ter)] line-through">' + fmt(c.reg) + '</span>' +
+                '</div>' +
+                '<span class="block tabular text-[11px] font-medium text-[var(--green)]">Ahorrás ' + fmt(c.reg - c.price) + '</span>' +
+              '</div>' +
+
+              '<button type="button" data-c="' + c.id + '" class="' + (on ? 'btn-apple-secondary' : 'btn-apple-primary') + ' rounded-full px-4 py-2 text-[12.5px] whitespace-nowrap">' +
+                (on ? 'En bolsa' : 'Agregar') +
+              '</button>' +
+            '</div>' +
+          '</article>';
+        }).join('') +
+      '</div>';
+  }
+
+  /* ---------- BANDA 2 & 3: CARRUSEL HORIZONTAL CON PEEK EN PLANES + TV DIGITAL ---------- */
+  var CAT_OPTIONS = [
+    {val: 'all',       label: 'Todos'},
+    {val: 'streaming', label: 'Streaming'},
+    {val: 'ia',        label: 'IA'},
+    {val: 'musica',    label: 'Música y VPN'},
+    {val: 'tv',        label: 'TV Digital'}
+  ];
+
+  function renderCategoryFilters(){
+    var el = $('cat-filters');
+    if (!el) return;
+    el.innerHTML = CAT_OPTIONS.map(function(opt){
+      var active = filterCat === opt.val;
+      return '<button type="button" data-cat="' + opt.val + '" class="px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap shrink-0 transition ' +
+        (active ? 'bg-[var(--text)] text-[var(--bg)] font-semibold' : 'bg-[var(--surface-alt)] text-[var(--text-sec)] hover:text-[var(--text)]') + '">' +
+        opt.label +
+      '</button>';
+    }).join('');
+  }
+
+  function renderServiceCard(s){
+    var qty = Number(selS[s.id] || 0), on = qty > 0;
+    var i = INFO[s.name] || {one:'Servicio digital disponible.', more:'Consultá los detalles de este servicio.', hot:{t:'Disponible', d:'Consultá disponibilidad y activación.'}};
+    var compatibleCombos = combos.filter(function(c){ return c.items.indexOf(s.name) !== -1; });
+
+    if (s.consult) {
+      return '<article id="svc-' + s.id + '" class="plane-carousel-card">' +
+        '<div>' +
+          '<div class="flex items-start gap-2.5">' +
+            '<button type="button" data-svc="' + s.id + '" aria-label="Ver ficha oficial de ' + s.name + '" class="service-row-icon w-10 h-10 rounded-xl bg-[var(--surface-alt)] border border-[var(--hairline)] grid place-items-center shrink-0 hover:border-[var(--blue)] transition">' + img(s.name, false) + '</button>' +
+            '<div class="min-w-0 flex-1">' +
+              '<button type="button" data-svc="' + s.id + '" class="text-left text-[16.5px] font-bold text-[var(--text)] hover:text-[var(--blue)] transition leading-snug">' + s.name + '</button>' +
+              '<p class="text-[11.5px] text-[var(--text-sec)] mt-0.5">Planes y acceso a medida</p>' +
+            '</div>' +
+          '</div>' +
+          '<p class="text-[13px] text-[var(--text-sec)] mt-3 leading-relaxed">' + i.one + '</p>' +
+          '<button type="button" data-svc="' + s.id + '" class="mt-2 inline-flex items-center gap-0.5 text-[12.5px] font-medium text-[var(--blue)] hover:underline">' +
+            '<span>Ver ficha oficial</span>' +
+            '<svg width="11" height="11" style="stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-chev-right"/></svg>' +
+          '</button>' +
+        '</div>' +
+
+        '<div class="pt-3.5 mt-4 border-t border-[var(--hairline)] flex items-center justify-between gap-2">' +
+          '<span class="text-[12.5px] font-semibold text-[var(--text-sec)]">A consultar</span>' +
+          '<button type="button" data-canva-consult="1" class="btn-apple-primary rounded-full px-3.5 py-2 text-[12px]">Consultar WhatsApp</button>' +
+        '</div>' +
+      '</article>';
+    }
+
+    var discountNote = hasProfileDiscount(s.name)
+      ? '<p class="tabular text-[11.5px] font-medium text-[var(--green)] mt-2">2 perfiles ' + fmt(s.price + profileUnitPrice(s.name, 2)) + ' (' + (secondProfileDiscount()*100).toFixed(2).replace('.',',') + '% OFF en el 2.º)</p>'
+      : '<p class="text-[11.5px] text-[var(--text-ter)] mt-2">Cada perfil adicional mantiene el precio original.</p>';
+
+    var inlineCombosHTML = compatibleCombos.length
+      ? '<div class="mt-3 pt-2.5 border-t border-[var(--hairline)]">' +
+          '<p class="text-[10.5px] font-medium text-[var(--text-ter)] mb-1.5">Junto con otros:</p>' +
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+            compatibleCombos.slice(0, 3).map(function(c){
+              var isAdded = selC.has(c.id);
+              return '<button type="button" data-c="' + c.id + '" class="combo-inline-link ' + (isAdded ? 'active' : '') + '">' +
+                '<span>' + c.name + '</span>' +
+                '<span class="tabular font-semibold text-[var(--green)]">-' + Math.round(c.pct*100) + '%</span>' +
+              '</button>';
+            }).join('') +
+            (compatibleCombos.length > 3
+              ? '<button type="button" data-svc="' + s.id + '" class="text-[11px] font-medium text-[var(--blue)] hover:underline ml-0.5">+' + (compatibleCombos.length - 3) + ' más</button>'
+              : '') +
+          '</div>' +
+        '</div>'
+      : '';
+
+    return '<article id="svc-' + s.id + '" class="plane-carousel-card ' + (on ? 'card-selected' : '') + '">' +
+      '<div>' +
+        '<div class="flex items-start gap-2.5">' +
+          '<button type="button" data-svc="' + s.id + '" aria-label="Ver ficha oficial de ' + s.name + '" class="service-row-icon w-10 h-10 rounded-xl bg-[var(--surface-alt)] border border-[var(--hairline)] grid place-items-center shrink-0 hover:border-[var(--blue)] transition">' + img(s.name, false) + '</button>' +
+          '<div class="min-w-0 flex-1">' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+              '<button type="button" data-svc="' + s.id + '" class="text-left text-[16.5px] font-bold text-[var(--text)] hover:text-[var(--blue)] transition leading-snug">' + s.name + '</button>' +
+              (s.name === 'Netflix' ? '<span class="text-[10.5px] font-semibold text-[var(--amber)]">· Más vendido</span>' : '') +
+              (qty > 0 ? '<span class="text-[11px] font-semibold text-[var(--blue)]">· ' + qty + ' en bolsa</span>' : '') +
+            '</div>' +
+            '<button type="button" data-svc="' + s.id + '" class="mt-0.5 inline-flex items-center gap-0.5 text-[12px] font-medium text-[var(--blue)] hover:underline">' +
+              '<span>Ver ficha oficial y combos</span>' +
+              '<svg width="11" height="11" style="stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-chev-right"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<p class="text-[13px] text-[var(--text-sec)] mt-2.5 leading-snug">' + i.one + '</p>' +
+        discountNote +
+        inlineCombosHTML +
+      '</div>' +
+
+      '<div class="pt-3.5 mt-4 border-t border-[var(--hairline)] flex items-center justify-between gap-2">' +
+        '<span class="sf-display tabular text-[20px] font-bold tracking-tight whitespace-nowrap">' + fmt(s.price) + '</span>' +
+        '<div class="flex items-center gap-1.5">' +
+          '<div class="ui-stepper">' +
+            '<button type="button" data-s-dec="' + s.id + '" aria-label="Quitar un perfil">' +
+              '<svg width="11" height="11" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><use href="#sf-minus"/></svg>' +
+            '</button>' +
+            '<strong>' + qty + '</strong>' +
+            '<button type="button" data-s-inc="' + s.id + '" aria-label="Agregar un perfil">' +
+              '<svg width="11" height="11" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><use href="#sf-plus"/></svg>' +
+            '</button>' +
+          '</div>' +
+          '<button type="button" data-s="' + s.id + '" class="btn-apple-primary rounded-full px-3 py-1.5 text-[12px]">+ Perfil</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderServiceRow(s){
+    var qty = Number(selS[s.id] || 0), on = qty > 0;
+    var i = INFO[s.name] || {one:'Servicio digital disponible.', more:'Consultá los detalles de este servicio.', hot:{t:'Disponible', d:'Consultá disponibilidad y activación.'}};
+
+    return '<article id="svc-' + s.id + '" class="editorial-row py-4 px-2 flex flex-col gap-3 ' + (on ? 'row-selected rounded-xl' : '') + '">' +
+      '<div class="flex items-start gap-2.5 min-w-0">' +
+        '<button type="button" data-svc="' + s.id + '" aria-label="Ver ficha oficial de ' + s.name + '" class="service-row-icon w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--hairline)] grid place-items-center shrink-0 mt-0.5 hover:border-[var(--blue)] transition">' + img(s.name, false) + '</button>' +
+        '<div class="min-w-0 flex-1">' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+            '<button type="button" data-svc="' + s.id + '" class="text-left text-[15.5px] font-semibold text-[var(--text)] hover:text-[var(--blue)] transition leading-snug">' + s.name + '</button>' +
+            (qty > 0 ? '<span class="text-[11px] font-semibold text-[var(--blue)]">· ' + qty + ' en bolsa</span>' : '') +
+          '</div>' +
+          '<p class="text-[13px] text-[var(--text-sec)] mt-0.5 leading-snug">' + i.one + '</p>' +
+          '<button type="button" data-svc="' + s.id + '" class="mt-1 inline-flex items-center gap-0.5 text-[12px] font-medium text-[var(--blue)] hover:underline">' +
+            '<span>Ver ficha oficial</span>' +
+            '<svg width="11" height="11" style="stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-chev-right"/></svg>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="flex items-center justify-between gap-3 pl-11">' +
+        '<span class="sf-display tabular text-[20px] font-bold tracking-tight whitespace-nowrap">' + fmt(s.price) + '</span>' +
+        '<div class="flex items-center gap-1.5">' +
+          '<div class="ui-stepper">' +
+            '<button type="button" data-s-dec="' + s.id + '" aria-label="Quitar un perfil">' +
+              '<svg width="11" height="11" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><use href="#sf-minus"/></svg>' +
+            '</button>' +
+            '<strong>' + qty + '</strong>' +
+            '<button type="button" data-s-inc="' + s.id + '" aria-label="Agregar un perfil">' +
+              '<svg width="11" height="11" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><use href="#sf-plus"/></svg>' +
+            '</button>' +
+          '</div>' +
+          '<button type="button" data-s="' + s.id + '" class="btn-apple-primary rounded-full px-3.5 py-1.5 text-[12px]">+ Perfil</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function updatePlanesCarouselCounter(){
+    var track = $('planes-carousel-track');
+    var counter = $('planes-carousel-counter');
+    var controls = $('planes-carousel-controls');
+    if (!track || !counter) {
+      if (controls) controls.classList.add('hidden');
+      return;
+    }
+    var cards = track.querySelectorAll('.plane-carousel-card');
+    if (!cards.length) {
+      if (controls) controls.classList.add('hidden');
+      return;
+    }
+    if (controls) controls.classList.remove('hidden');
+    var step = cards[0].offsetWidth + 12;
+    var idx = Math.min(cards.length, Math.max(1, Math.round(track.scrollLeft / step) + 1));
+    counter.textContent = idx + ' / ' + cards.length;
+  }
+
+  function bindDirectionalCarouselGesture(track){
+    if (!track || track.dataset.dirBound === '1') return;
+    track.dataset.dirBound = '1';
+
+    var startX = 0;
+    var startY = 0;
+    var axisLock = null;
+
+    track.addEventListener('touchstart', function(e){
+      if (!e.touches || !e.touches.length) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      axisLock = null;
+    }, {passive: true});
+
+    track.addEventListener('touchmove', function(e){
+      if (!e.touches || !e.touches.length) return;
+      var dx = Math.abs(e.touches[0].clientX - startX);
+      var dy = Math.abs(e.touches[0].clientY - startY);
+
+      if (!axisLock && (dx > 7 || dy > 7)) {
+        if (dy > dx * 1.15) {
+          axisLock = 'y';
+        } else if (dx > dy * 1.15) {
+          axisLock = 'x';
+        }
+      }
+
+      if (axisLock === 'y') {
+        track.style.scrollSnapType = 'none';
+      } else if (axisLock === 'x') {
+        track.style.scrollSnapType = 'x proximity';
+      }
+    }, {passive: true});
+
+    var releaseGesture = function(){
+      axisLock = null;
+      window.setTimeout(function(){
+        track.style.scrollSnapType = 'x proximity';
+      }, 120);
+    };
+
+    track.addEventListener('touchend', releaseGesture, {passive: true});
+    track.addEventListener('touchcancel', releaseGesture, {passive: true});
+  }
+
+  function renderPerfiles(resetScroll){
+    renderCategoryFilters();
+    var q = norm(query.trim());
+    var clearBtn = $('q-clear');
+    if (clearBtn) clearBtn.classList.toggle('hidden', !q.length);
+
+    var prevTrack = $('planes-carousel-track');
+    var savedLeft = (!resetScroll && prevTrack) ? prevTrack.scrollLeft : 0;
+
+    var allStandard = singles.filter(function(s){ return s.category !== 'TV digital'; });
+    var allTv = singles.filter(function(s){ return s.category === 'TV digital'; });
+
+    var filteredStandard = allStandard.filter(function(s){
+      var matchCat = filterCat === 'all' || s.catKey === filterCat;
+      var matchQuery = !q || norm(s.name).indexOf(q) !== -1 || norm(BRANDS[s.name].al).indexOf(q) !== -1;
+      return matchCat && matchQuery;
+    });
+
+    if (filterCat === 'tv') {
+      $('singles-container').innerHTML =
+        '<div class="py-7 px-3 text-center text-[13.5px] text-[var(--text-sec)] border-y border-[var(--hairline)]">' +
+          'Mostrando canales de TV digital en la sección inferior. <a href="#sec-tv" data-jump="#sec-tv" class="text-[var(--blue)] font-medium hover:underline">Ir a TV digital ›</a>' +
+        '</div>';
+      updatePlanesCarouselCounter();
+    } else if (!filteredStandard.length) {
+      $('singles-container').innerHTML =
+        '<div class="py-9 text-center text-[14px] text-[var(--text-sec)] border-y border-[var(--hairline)]">' +
+          'No encontramos resultados para "' + query.trim() + '". Probá con otro nombre o limpiá el filtro.' +
+        '</div>';
+      updatePlanesCarouselCounter();
+    } else {
+      $('singles-container').innerHTML =
+        '<div id="planes-carousel-track" class="planes-carousel" role="region" aria-label="Carrusel de plataformas y servicios individuales">' +
+          filteredStandard.map(renderServiceCard).join('') +
+        '</div>' +
+        '<p class="text-[11px] text-[var(--text-ter)] mt-1 flex items-center justify-between">' +
+          '<span>Deslizá hacia el costado para explorar las ' + filteredStandard.length + ' plataformas</span>' +
+          '<span class="text-[var(--blue)] font-medium">›</span>' +
+        '</p>';
+
+      var newTrack = $('planes-carousel-track');
+      if (newTrack) {
+        newTrack.scrollLeft = resetScroll ? 0 : savedLeft;
+        newTrack.addEventListener('scroll', updatePlanesCarouselCounter, {passive: true});
+        bindDirectionalCarouselGesture(newTrack);
+      }
+      updatePlanesCarouselCounter();
+    }
+
+    var filteredTv = allTv.filter(function(s){
+      return !q || norm(s.name).indexOf(q) !== -1 || norm(BRANDS[s.name].al).indexOf(q) !== -1;
+    });
+
+    $('tv-container').innerHTML = filteredTv.length
+      ? '<div>' + filteredTv.map(renderServiceRow).join('') + '</div>'
+      : '<div class="py-7 text-center text-[13.5px] text-[var(--text-sec)] border-y border-[var(--hairline)]">No hay servicios de TV digital que coincidan con tu búsqueda.</div>';
+  }
+
+  /* ---------- BOLSA DE PEDIDO & INDICADOR EN MENÚ INFERIOR ---------- */
+  function renderBag(){
+    var r = calc();
+    var countEl = $('nav-bag-count');
+    var dockBagBadge = $('dock-bag-badge');
+    var dockBagLabel = $('dock-bag-label');
+    var dockBagTab = $('dock-bag-tab');
+
+    if (r.n > 0) {
+      countEl.textContent = r.n;
+      countEl.classList.remove('hidden');
+      if (dockBagBadge) {
+        dockBagBadge.textContent = r.n;
+        dockBagBadge.classList.remove('hidden');
+      }
+      if (dockBagLabel) {
+        dockBagLabel.textContent = fmt(r.total);
+      }
+      if (dockBagTab) {
+        dockBagTab.classList.add('has-items');
+      }
+    } else {
+      countEl.classList.add('hidden');
+      if (dockBagBadge) dockBagBadge.classList.add('hidden');
+      if (dockBagLabel) dockBagLabel.textContent = 'Bolsa';
+      if (dockBagTab) dockBagTab.classList.remove('has-items');
+    }
+
+    $('live-fusion-banner').innerHTML = upsellHTML(false);
+
+    var body = $('pedido-body');
+    if (!r.n) {
+      $('bag-subtitle').textContent = 'Tu bolsa está vacía';
+      body.innerHTML =
+        '<div class="text-center py-14 px-4">' +
+          '<h3 class="sf-display font-bold text-[19px]">Todavía no elegiste nada</h3>' +
+          '<p class="text-[13.5px] text-[var(--text-sec)] mt-1.5 max-w-[260px] mx-auto">Sumá perfiles individuales o un combo con descuento para armar tu pedido.</p>' +
+          '<div class="mt-6">' +
+            '<button type="button" data-close-bag="1" data-jump="#sec-armador" class="btn-apple-primary rounded-full px-6 py-2.5 text-[13.5px]">Explorar servicios</button>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    $('bag-subtitle').textContent = r.n + (r.n === 1 ? ' selección en tu bolsa' : ' selecciones en tu bolsa');
+
+    var rows = r.cs.map(function(c){
+      return '<li class="py-4 border-b border-[var(--hairline)]">' +
+        '<div class="flex items-start justify-between gap-3">' +
+          '<div>' +
+            '<p class="font-semibold text-[15px]">' + c.name + ' <span class="tabular text-[11.5px] font-bold text-[var(--green)] ml-1">-' + Math.round(c.pct*100) + '%</span></p>' +
+            '<p class="text-[12.5px] text-[var(--text-sec)] mt-0.5">' + c.items.join(' · ') + '</p>' +
+          '</div>' +
+          '<div class="text-right shrink-0">' +
+            '<p class="sf-display tabular font-bold text-[16px]">' + fmt(c.price) + '</p>' +
+            '<p class="tabular text-[12px] text-[var(--text-ter)] line-through">' + fmt(c.reg) + '</p>' +
+            '<button type="button" data-rc="' + c.id + '" class="text-[12px] font-medium text-[var(--red)] hover:underline mt-0.5">Quitar</button>' +
+          '</div>' +
+        '</div>' +
+      '</li>';
+    }).concat(r.ss.map(function(s){
+      var discTag = (s.unit > 1 && hasProfileDiscount(s.name))
+        ? ' · <span class="tabular text-[var(--green)] font-semibold">' + (secondProfileDiscount()*100).toFixed(2).replace('.',',') + '% OFF</span>'
+        : '';
+      return '<li class="py-4 border-b border-[var(--hairline)] flex items-center justify-between gap-2">' +
+        brandInline(s.name) +
+        '<div class="text-right shrink-0">' +
+          '<p class="text-[11.5px] text-[var(--text-sec)]">Perfil ' + s.unit + discTag + '</p>' +
+          '<p class="sf-display tabular font-bold text-[16px]">' + fmt(s.price) + '</p>' +
+          '<button type="button" data-rs="' + s.id + '" class="text-[12px] font-medium text-[var(--red)] hover:underline">Quitar uno</button>' +
+        '</div>' +
+      '</li>';
+    }));
+
+    body.innerHTML =
+      '<ul class="mb-5 border-t border-[var(--hairline)]" style="list-style:none;padding:0;margin-left:0;margin-right:0">' + rows.join('') + '</ul>' +
+      upsellHTML(true) +
+      (r.dups.length ? '<div class="py-3 mb-4 text-[13px] text-[var(--amber)] border-b border-[var(--hairline)]"><strong>Aviso:</strong> ' + r.dups.join(', ') + ' está repetido en tu pedido (en un combo y como perfil individual).</div>' : '') +
+      '<div class="pt-1">' +
+        '<div class="space-y-2 text-[14px]">' +
+          '<div class="flex justify-between text-[var(--text-sec)]">' +
+            '<span>Precio original</span>' +
+            '<span class="tabular' + (r.saved > 0 ? ' line-through' : '') + '">' + fmt(r.regular) + '</span>' +
+          '</div>' +
+          (r.saved > 0 ? '<div class="flex justify-between font-semibold text-[var(--green)]"><span>Ahorrás en total</span><span class="tabular">-' + fmt(r.saved) + '</span></div>' : '') +
+          '<div class="flex justify-between items-baseline pt-3 border-t border-[var(--hairline)]">' +
+            '<span class="font-semibold">Total a pagar</span>' +
+            '<span class="sf-display tabular text-[28px] font-bold tracking-tight">' + fmt(r.total) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" data-wa="1" class="btn-apple-primary w-full rounded-full py-3.5 mt-5 text-[14.5px] font-semibold">Completar pedido por WhatsApp</button>' +
+        '<p class="text-[12px] text-[var(--text-sec)] mt-2.5 text-center">Te respondemos al instante con los medios de pago.</p>' +
+      '</div>' +
+      '<button type="button" data-clear="1" class="w-full mt-4 mb-6 py-2 text-[13px] font-medium text-[var(--red)] hover:underline">Vaciar bolsa</button>';
+  }
+
+  function sendWA(){
+    var r = calc();
+    if (!r.n) return;
+    var items = [];
+    r.cs.forEach(function(c){
+      items.push('- ' + c.name + ' (' + Math.round(c.pct*100) + '% OFF): ' + c.items.join(' + '));
+    });
+    r.ss.forEach(function(s){
+      items.push('- ' + s.name + ' · Perfil ' + s.unit + ': ' + fmt(s.price) +
+        (s.unit > 1 && hasProfileDiscount(s.name) ? ' (' + (secondProfileDiscount()*100).toFixed(2).replace('.',',') + '% OFF)' : ''));
+    });
+    var msg = '¡Hola Misakroos! 👋 Quiero hacer este pedido:\n\n📦 Mi pedido:\n' + items.join('\n') + '\n\n💰 Total a pagar: ' + fmt(r.total);
+    if (r.saved > 0) msg += '\n🎉 Me ahorré: ' + fmt(r.saved);
+    msg += '\n\n¿Cuáles son los medios de pago disponibles para activar ya mismo?';
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  }
+
+  /* ---------- MODALES & DRAWERS ---------- */
+  function openBag(){
+    if (ytOpen) closeTrailer(true);
+    if (qvServiceId) closeQuickView(true);
+    bagOpen = true;
+    $('bag-backdrop').classList.add('open');
+    $('bag-drawer').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    renderBag();
+  }
+
+  function closeBag(){
+    bagOpen = false;
+    $('bag-backdrop').classList.remove('open');
+    $('bag-drawer').classList.remove('open');
+    if (!qvServiceId && !ytOpen) {
+      document.body.style.overflow = '';
+    }
+    renderBag();
+  }
+
+  function openQuickView(serviceId){
+    var s = singles.filter(function(item){ return item.id === serviceId; })[0];
+    if (!s) return;
+    if (ytOpen) closeTrailer(true);
+    if (bagOpen) closeBag();
+    qvServiceId = serviceId;
+    renderQuickView();
+    $('qv-backdrop').classList.add('open');
+    $('qv-sheet').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeQuickView(keepScrollLock){
+    qvServiceId = null;
+    $('qv-backdrop').classList.remove('open');
+    $('qv-sheet').classList.remove('open');
+    if (!keepScrollLock && !bagOpen && !ytOpen) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function canEmbedYouTube(){
+    try {
+      if (window.self !== window.top) return false;
+      var proto = window.location && window.location.protocol;
+      var host = window.location && window.location.hostname;
+      if (proto !== 'http:' && proto !== 'https:') return false;
+      if (!host || host === 'localhost' || host === '127.0.0.1') return false;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function openTrailerModal(serviceName, title, vid, searchQuery){
+    if (bagOpen) closeBag();
+    if (qvServiceId) closeQuickView(true);
+    ytOpen = true;
+
+    var brand = BRANDS[serviceName] || {};
+    var svcKey = brand.k || '';
+    var watchUrl = vid
+      ? 'https://www.youtube.com/watch?v=' + vid
+      : 'https://www.youtube.com/results?search_query=' + encodeURIComponent(searchQuery || (title + ' ' + serviceName + ' trailer oficial'));
+
+    $('yt-header').innerHTML =
+      posterBrand(serviceName) +
+      '<span class="text-white/40">·</span>' +
+      '<span class="text-[13.5px] font-semibold text-white truncate">' + title + '</span>';
+
+    if (vid && canEmbedYouTube()) {
+      var embedUrl = 'https://www.youtube.com/embed/' + vid + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&origin=' + encodeURIComponent(window.location.origin);
+      $('yt-player-wrap').innerHTML =
+        '<iframe id="yt-iframe" src="' + embedUrl + '" title="Tráiler oficial: ' + title + '" ' +
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+        'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    } else if (vid) {
+      $('yt-player-wrap').innerHTML =
+        '<a href="' + watchUrl + '" target="_blank" rel="noopener" class="group relative block w-full h-full overflow-hidden bg-black" style="text-decoration:none">' +
+          '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" class="w-full h-full object-cover object-center scale-[1.16] opacity-75 group-hover:opacity-90 group-hover:scale-[1.2] transition duration-300">' +
+          '<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/25 flex flex-col items-center justify-center p-4 text-center">' +
+            '<span class="inline-flex items-center gap-2.5 rounded-full px-5 py-3 bg-white text-[#1D1D1F] font-semibold text-[14px] shadow-xl group-hover:scale-105 transition">' +
+              '<svg width="13" height="13" viewBox="0 0 24 24"><use href="#sf-play"/></svg>' +
+              '<span>Reproducir en YouTube</span>' +
+            '</span>' +
+            '<span class="mt-2.5 text-[12px] text-white/80 max-w-[320px]">Se abre directamente en la app de YouTube o en una pestaña nueva</span>' +
+          '</div>' +
+        '</a>';
+    } else {
+      $('yt-player-wrap').innerHTML =
+        '<a href="' + watchUrl + '" target="_blank" rel="noopener" class="group relative flex flex-col items-center justify-center w-full h-full p-6 text-center overflow-hidden" style="text-decoration:none;background:' + (brand.grad || '#141416') + '">' +
+          '<div class="mb-3">' + posterBrand(serviceName) + '</div>' +
+          '<h4 class="sf-display font-bold text-[20px] text-white max-w-[440px]">' + title + '</h4>' +
+          '<span class="mt-4 inline-flex items-center gap-2.5 rounded-full px-5 py-3 bg-white text-[#1D1D1F] font-semibold text-[14px] shadow-xl group-hover:scale-105 transition">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24"><use href="#sf-play"/></svg>' +
+            '<span>Buscar tráiler en YouTube</span>' +
+          '</span>' +
+          '<span class="mt-2.5 text-[12px] text-white/75">Resultados oficiales de ' + title + ' en YouTube</span>' +
+        '</a>';
+    }
+
+    $('yt-footer').innerHTML =
+      '<a href="' + watchUrl + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-white/80 hover:text-white hover:underline" style="text-decoration:none">' +
+        '<span>Abrir en YouTube</span>' +
+        '<svg width="12" height="12" style="stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><use href="#sf-external"/></svg>' +
+      '</a>' +
+      (svcKey
+        ? '<button type="button" data-svc="' + svcKey + '" class="btn-apple-primary rounded-full px-4 py-2 text-[13px] font-semibold">' +
+            'Ver ficha de ' + serviceName +
+          '</button>'
+        : '');
+
+    $('yt-backdrop').classList.add('open');
+    $('yt-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeTrailer(keepScrollLock){
+    ytOpen = false;
+    var iframe = $('yt-iframe');
+    if (iframe) iframe.src = '';
+    $('yt-backdrop').classList.remove('open');
+    $('yt-modal').classList.remove('open');
+    window.setTimeout(function(){
+      if (!ytOpen && $('yt-player-wrap')) {
+        $('yt-player-wrap').innerHTML = '';
+      }
+    }, 240);
+    if (!keepScrollLock && !bagOpen && !qvServiceId) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function renderQuickView(){
+    if (!qvServiceId) return;
+    var s = singles.filter(function(item){ return item.id === qvServiceId; })[0];
+    if (!s) return;
+
+    var qty = Number(selS[s.id] || 0);
+    var i = INFO[s.name] || {
+      one: 'Servicio digital disponible.',
+      more: 'Consultá los detalles de este servicio.',
+      hot: {t: 'Disponible', d: 'Consultá disponibilidad y activación.'}
+    };
+    var cb = combos.filter(function(c){ return c.items.indexOf(s.name) !== -1; });
+
+    $('qv-header').innerHTML =
+      '<div class="flex items-center justify-between gap-3">' +
+        '<div class="flex items-center gap-2.5 min-w-0">' +
+          '<div class="service-row-icon w-9 h-9 rounded-xl bg-[var(--surface-alt)] border border-[var(--hairline)] grid place-items-center shrink-0">' + img(s.name, false) + '</div>' +
+          '<div class="min-w-0">' +
+            '<h3 class="sf-display font-bold text-[18px] leading-tight truncate">' + s.name + '</h3>' +
+            '<span class="text-[11px] font-medium text-[var(--text-sec)]">Información oficial de la plataforma</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="text-right shrink-0">' +
+          (s.name === 'Netflix' ? '<span class="block text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--amber)]">MÁS VENDIDO</span>' : '') +
+          (s.consult
+            ? '<span class="text-[13px] font-semibold text-[var(--blue)]">Precio a consultar</span>'
+            : '<span class="sf-display tabular text-[22px] font-bold tracking-tight whitespace-nowrap">' + fmt(s.price) + '</span>') +
+        '</div>' +
+      '</div>';
+
+    var discountLine = s.consult
+      ? '<p class="text-[13px] text-[var(--text-sec)]">Consultá directamente por WhatsApp los planes y precios disponibles.</p>'
+      : (hasProfileDiscount(s.name)
+          ? '<p class="tabular text-[13px] font-medium text-[var(--green)]">2 perfiles: ' + fmt(s.price + profileUnitPrice(s.name, 2)) + ' · 2.º perfil con ' + (secondProfileDiscount()*100).toFixed(2).replace('.',',') + '% OFF</p>'
+          : '<p class="text-[13px] text-[var(--text-sec)]">Cada perfil adicional mantiene el precio original.</p>');
+
+    var officialSpecsHTML = i.official
+      ? '<div class="mt-4 pt-4 border-t border-[var(--hairline)]">' +
+          '<p class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[var(--blue)] mb-2">EN LA PÁGINA OFICIAL DE ' + s.name.toUpperCase() + '</p>' +
+          '<ul class="space-y-1.5 text-[13px] text-[var(--text)]" style="list-style:none;padding:0;margin:0">' +
+            i.official.specs.map(function(spec){
+              return '<li class="flex items-start gap-2">' +
+                '<span class="text-[var(--green)] font-bold mt-0.5">✓</span>' +
+                '<span>' + spec + '</span>' +
+              '</li>';
+            }).join('') +
+          '</ul>' +
+          '<p class="text-[12px] text-[var(--text-sec)] mt-2.5"><strong class="text-[var(--text)] font-medium">Dispositivos compatibles:</strong> ' + i.official.devices + '</p>' +
+        '</div>'
+      : '';
+
+    var actionBlock = s.consult
+      ? '<button type="button" data-canva-consult="1" class="btn-apple-primary w-full rounded-full py-3 text-[14.5px] font-semibold gap-2">' +
+          '<svg width="14" height="14" style="stroke:currentColor;fill:none;stroke-width:1.9"><use href="#sf-chat"/></svg>' +
+          '<span>Consultar precio por WhatsApp</span>' +
+        '</button>'
+      : '<div class="flex items-center gap-2.5">' +
+          '<button type="button" data-s="' + s.id + '" class="btn-apple-primary flex-1 rounded-full py-2.5 px-4 text-[14px] font-semibold gap-1.5">' +
+            '<svg width="13" height="13" style="stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round"><use href="#sf-plus"/></svg>' +
+            '<span>Agregar perfil</span>' +
+          '</button>' +
+          '<div class="ui-stepper">' +
+            '<button type="button" data-s-dec="' + s.id + '" aria-label="Quitar un perfil">' +
+              '<svg width="13" height="13" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><use href="#sf-minus"/></svg>' +
+            '</button>' +
+            '<strong>' + qty + '</strong>' +
+            '<button type="button" data-s-inc="' + s.id + '" aria-label="Agregar un perfil">' +
+              '<svg width="13" height="13" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"><use href="#sf-plus"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        (qty > 0
+          ? '<div class="mt-3 flex items-center justify-between gap-2 text-[13px]">' +
+              '<span class="font-medium text-[var(--blue)]">Tenés ' + qty + ' perfil' + (qty === 1 ? '' : 'es') + ' en tu bolsa.</span>' +
+              '<button type="button" data-open-bag="1" class="font-semibold text-[var(--blue)] hover:underline">Ver bolsa</button>' +
+            '</div>'
+          : '');
+
+    var combosBlock = cb.length
+      ? '<div class="mt-6 pt-5 border-t border-[var(--hairline)]">' +
+          '<p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[var(--text-sec)] mb-2">Combos que incluyen ' + s.name + '</p>' +
+          '<div class="divide-y divide-[var(--hairline)] border-t border-[var(--hairline)]">' +
+            cb.map(function(c){
+              var o = selC.has(c.id);
+              return '<div class="py-3.5 flex items-center justify-between gap-3">' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="flex items-center gap-2 flex-wrap">' +
+                    '<span class="text-[14px] font-semibold leading-tight">' + c.name + '</span>' +
+                    '<span class="tabular text-[11.5px] font-bold text-[var(--green)]">-' + Math.round(c.pct*100) + '%</span>' +
+                  '</div>' +
+                  '<p class="text-[12px] text-[var(--text-sec)] mt-0.5 truncate">' + c.items.join(' · ') + '</p>' +
+                '</div>' +
+                '<div class="flex items-center gap-3 shrink-0">' +
+                  '<span class="sf-display tabular font-bold text-[15px]">' + fmt(c.price) + '</span>' +
+                  '<button type="button" data-c="' + c.id + '" class="rounded-full px-3.5 py-1.5 text-[12px] font-semibold ' +
+                    (o ? 'btn-apple-secondary' : 'btn-apple-primary') + '">' +
+                    (o ? 'En bolsa' : '+ Sumar') +
+                  '</button>' +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>'
+      : '';
+
+    $('qv-body').innerHTML =
+      discountLine +
+      '<p class="mt-3 text-[15px] font-medium leading-snug">' + i.one + '</p>' +
+      '<p class="mt-2 text-[13.5px] text-[var(--text-sec)] leading-relaxed">' + i.more + '</p>' +
+      officialSpecsHTML +
+      '<div class="mt-4 pt-4 border-t border-[var(--hairline)]">' +
+        '<div class="flex items-start justify-between gap-3">' +
+          '<div>' +
+            '<p class="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[var(--text-sec)]">DESTACADO AHORA</p>' +
+            '<p class="font-semibold text-[14.5px] mt-1">' + i.hot.t + '</p>' +
+          '</div>' +
+          ((i.hot.yt || i.hot.q)
+            ? '<button type="button" data-trailer-brand="' + s.name + '" data-trailer-title="' + i.hot.t + '" data-trailer-yt="' + (i.hot.yt || '') + '" data-trailer-q="' + (i.hot.q || '') + '" class="shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold bg-[var(--surface-alt)] border border-[var(--hairline)] text-[var(--text)] hover:text-[var(--blue)] transition">' +
+                '<svg width="10" height="10" viewBox="0 0 24 24"><use href="#sf-play"/></svg>' +
+                '<span>Ver tráiler</span>' +
+              '</button>'
+            : '') +
+        '</div>' +
+        '<p class="text-[13px] text-[var(--text-sec)] mt-1 leading-relaxed">' + i.hot.d + '</p>' +
+      '</div>' +
+      '<div class="mt-5 pt-4 border-t border-[var(--hairline)]">' + actionBlock + '</div>' +
+      combosBlock;
+  }
+
+  /* ---------- SMART AUTO-HIDE HEADER & SCROLL-SPY DEL MENÚ INFERIOR FLOTANTE ---------- */
+  var lastScrollY = 0;
+  var tickingScroll = false;
+  var spyTargets = ['sec-cartelera', 'sec-armador', 'sec-tv', 'sec-combos'];
+  var smoothScrollRaf = null;
+  var isProgrammaticScroll = false;
+
+  function easeInOutQuint(t){
+    return t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
+  }
+
+  function updateDockIndicator(targetId){
+    var dock = $('bottom-dock');
+    var pill = $('dock-active-pill');
+    if (!dock || !pill) return;
+
+    var activeBtn = null;
+    Array.prototype.forEach.call(dock.querySelectorAll('.dock-tab[data-spy-target]'), function(btn){
+      var match = btn.dataset.spyTarget === targetId;
+      btn.classList.toggle('active', match);
+      if (match) activeBtn = btn;
+    });
+
+    if (activeBtn) {
+      pill.style.opacity = '1';
+      pill.style.width = activeBtn.offsetWidth + 'px';
+      pill.style.transform = 'translateX(' + (activeBtn.offsetLeft - 5) + 'px)';
+    }
+  }
+
+  function cancelSmoothScroll(){
+    if (smoothScrollRaf) {
+      window.cancelAnimationFrame(smoothScrollRaf);
+      smoothScrollRaf = null;
+    }
+    isProgrammaticScroll = false;
+  }
+
+  function triggerSectionArrival(el){
+    if (!el) return;
+    el.classList.remove('section-arrival-glint');
+    void el.offsetWidth;
+    el.classList.add('section-arrival-glint');
+  }
+
+  function jumpToSection(selector, spyId){
+    var el = document.querySelector(selector);
+    if (!el) return;
+
+    cancelSmoothScroll();
+
+    var startY = window.scrollY || window.pageYOffset || 0;
+    var topNav = $('top-nav');
+    var previewEndY = el.getBoundingClientRect().top + startY;
+    var goingUp = previewEndY < startY - 12;
+
+    if (topNav) {
+      if (goingUp || previewEndY <= 60) {
+        topNav.classList.remove('nav-hidden');
+      } else if (previewEndY > 90) {
+        topNav.classList.add('nav-hidden');
+      }
+    }
+
+    var navHidden = topNav && topNav.classList.contains('nav-hidden');
+    var offset = navHidden ? 18 : 64;
+    var targetY = Math.max(0, Math.min(
+      el.getBoundingClientRect().top + startY - offset,
+      document.documentElement.scrollHeight - window.innerHeight
+    ));
+
+    var distance = targetY - startY;
+    if (Math.abs(distance) < 4) {
+      triggerSectionArrival(el);
+      return;
+    }
+
+    var duration = Math.min(1050, Math.max(720, Math.round(580 + Math.abs(distance) * 0.22)));
+    var startTime = null;
+    isProgrammaticScroll = true;
+
+    if (spyId) {
+      activeSpySection = spyId;
+      updateDockIndicator(spyId);
+    }
+
+    function step(timestamp){
+      if (!isProgrammaticScroll) return;
+      if (!startTime) startTime = timestamp;
+      var elapsed = timestamp - startTime;
+      var progress = Math.min(1, elapsed / duration);
+      var eased = easeInOutQuint(progress);
+      var nextY = startY + distance * eased;
+
+      window.scrollTo(0, nextY);
+      lastScrollY = nextY;
+
+      if (progress < 1) {
+        smoothScrollRaf = window.requestAnimationFrame(step);
+      } else {
+        window.scrollTo(0, targetY);
+        lastScrollY = targetY;
+        smoothScrollRaf = null;
+        isProgrammaticScroll = false;
+        triggerSectionArrival(el);
+      }
+    }
+
+    smoothScrollRaf = window.requestAnimationFrame(step);
+  }
+
+  function updateScrollUI(){
+    var y = window.scrollY || window.pageYOffset || 0;
+    var docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var progressBar = $('nav-reading-progress');
+    if (progressBar) {
+      var ratio = Math.max(0, Math.min(1, y / docHeight));
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+
+    if (!isProgrammaticScroll) {
+      var topNav = $('top-nav');
+      var delta = y - lastScrollY;
+
+      if (topNav && !bagOpen && !qvServiceId && !ytOpen) {
+        if (y <= 48) {
+          topNav.classList.remove('nav-hidden');
+        } else if (delta > 7 && y > 85) {
+          topNav.classList.add('nav-hidden');
+        } else if (delta < -5) {
+          topNav.classList.remove('nav-hidden');
+        }
+      }
+
+      var triggerLine = y + window.innerHeight * 0.36;
+      var current = spyTargets[0];
+      for (var i = 0; i < spyTargets.length; i++) {
+        var sec = $(spyTargets[i]);
+        if (sec && sec.offsetTop <= triggerLine) {
+          current = spyTargets[i];
+        }
+      }
+      if (current !== activeSpySection) {
+        activeSpySection = current;
+        updateDockIndicator(current);
+      }
+    }
+
+    lastScrollY = Math.max(0, y);
+    tickingScroll = false;
+  }
+
+  window.addEventListener('wheel', cancelSmoothScroll, {passive: true});
+  window.addEventListener('touchstart', cancelSmoothScroll, {passive: true});
+
+  window.addEventListener('scroll', function(){
+    if (!tickingScroll) {
+      window.requestAnimationFrame(updateScrollUI);
+      tickingScroll = true;
+    }
+  }, {passive: true});
+
+  var toastT;
+  function toast(msg){
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ t.classList.remove('on'); }, 1800);
+  }
+
+  function renderAll(){
+    renderCombos();
+    renderPerfiles(false);
+    renderBag();
+    renderCarteleraStage(false);
+    renderUniversalSearch();
+    if (qvServiceId) renderQuickView();
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('button, a') : null;
+    if (!t) return;
+    var d = t.dataset;
+
+    if (d.jump) {
+      e.preventDefault();
+      if (d.closeBag) closeBag();
+      jumpToSection(d.jump, d.spyTarget || null);
+      return;
+    }
+
+    if (d.country) setCountry(COUNTRY === 'AR' ? 'UY' : 'AR');
+    else if (d.theme) toggleTheme();
+    else if (d.viewport) toggleViewportMode();
+    else if (d.openBag) openBag();
+    else if (d.closeBag) closeBag();
+    else if (d.closeQv) closeQuickView();
+    else if (d.closeYt) closeTrailer();
+    else if (d.dockBrand) {
+      var brandName = d.dockBrand;
+      var hasTop5 = !!(INFO[brandName] && INFO[brandName].top5 && INFO[brandName].top5.length);
+      if (hasTop5) {
+        if (activeDockBrand !== brandName) {
+          activeDockBrand = brandName;
+          renderDock();
+          renderCarteleraStage(true);
+        } else if (BRANDS[brandName]) {
+          openQuickView(BRANDS[brandName].k);
+        }
+      } else if (BRANDS[brandName]) {
+        openQuickView(BRANDS[brandName].k);
+      }
+    }
+    else if (d.trailerBrand) {
+      openTrailerModal(d.trailerBrand, d.trailerTitle || '', d.trailerYt || '', d.trailerQ || '');
+    }
+    else if (d.svc) openQuickView(d.svc);
+    else if (d.c) {
+      var c = combos.filter(function(x){ return x.id === d.c; })[0];
+      if (!c) return;
+      if (selC.has(d.c)) {
+        selC.delete(d.c);
+        toast(c.name + ' quitado');
+      } else {
+        selC.add(d.c);
+        toast(c.name + ' agregado a tu bolsa');
+      }
+      renderAll();
+    }
+    else if (d.s || d.sInc) {
+      var sid = d.s || d.sInc;
+      selS[sid] = Number(selS[sid] || 0) + 1;
+      toast('Perfil agregado a tu bolsa');
+      renderAll();
+    }
+    else if (d.sDec) {
+      selS[d.sDec] = Math.max(0, Number(selS[d.sDec] || 0) - 1);
+      renderAll();
+    }
+    else if (d.f) {
+      filterSize = d.f;
+      renderCombos();
+    }
+    else if (d.cat) {
+      filterCat = d.cat;
+      renderPerfiles(true);
+    }
+    else if (d.quickSearch) {
+      var qsTerm = d.quickSearch;
+      universalQuery = qsTerm;
+      clearTimeout(universalTimer);
+      if ($('universal-q')) {
+        $('universal-q').value = qsTerm;
+        $('universal-q').focus();
+      }
+      var qNormQuick = norm(qsTerm.trim());
+      universalState = {loading: false, remoteMatch: null, remoteDidYouMean: null, remoteChecked: false};
+      renderUniversalSearch();
+      var localQuick = findLocalTitle(qsTerm.trim());
+      var exactSvcQuick = singles.some(function(s){ return norm(s.name) === qNormQuick; });
+      if (qsTerm.trim().length >= 3 && (!localQuick.match || localQuick.isFuzzy) && !exactSvcQuick) {
+        searchOnlineMedia(qsTerm.trim());
+      }
+    }
+    else if (d.rc) {
+      selC.delete(d.rc);
+      renderAll();
+    }
+    else if (d.rs) {
+      selS[d.rs] = Math.max(0, Number(selS[d.rs] || 0) - 1);
+      renderAll();
+    }
+    else if (d.clear) {
+      selC = new Set();
+      selS = {};
+      toast('Bolsa vaciada');
+      renderAll();
+    }
+    else if (d.applyUpsell) {
+      var target = combos.filter(function(c){ return c.id === d.applyUpsell; })[0];
+      if (target) {
+        target.items.forEach(function(itemName){
+          var matchSingle = singles.filter(function(s){ return s.name === itemName; })[0];
+          if (matchSingle && selS[matchSingle.id]) {
+            delete selS[matchSingle.id];
+          }
+        });
+        Array.from(selC).forEach(function(cid){
+          var existing = combos.filter(function(c){ return c.id === cid; })[0];
+          if (existing && existing.items.every(function(it){ return target.items.indexOf(it) !== -1; })) {
+            selC.delete(cid);
+          }
+        });
+        selC.add(target.id);
+        toast('Fusionado en ' + target.name + ' (' + Math.round(target.pct*100) + '% OFF)');
+        renderAll();
+      }
+    }
+    else if (d.canvaConsult) consultCanva();
+    else if (d.wa) sendWA();
+  });
+
+  function bindControls(){
+    if ($('bag-backdrop')) $('bag-backdrop').addEventListener('click', closeBag);
+    if ($('qv-backdrop')) $('qv-backdrop').addEventListener('click', function(){ closeQuickView(); });
+    if ($('yt-backdrop')) $('yt-backdrop').addEventListener('click', function(){ closeTrailer(); });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') {
+        if (ytOpen) closeTrailer();
+        else if (qvServiceId) closeQuickView();
+        else if (bagOpen) closeBag();
+      }
+    });
+
+    if ($('universal-q')) {
+      $('universal-q').addEventListener('input', function(e){
+        universalQuery = e.target.value;
+        clearTimeout(universalTimer);
+        var clean = universalQuery.trim();
+        var qNorm = norm(clean);
+
+        universalState.loading = false;
+        universalState.remoteMatch = null;
+        universalState.remoteDidYouMean = null;
+        universalState.remoteChecked = false;
+        renderUniversalSearch();
+
+        var localRes = findLocalTitle(clean);
+        var exactService = singles.some(function(s){ return norm(s.name) === qNorm; });
+        if (clean.length >= 3 && (!localRes.match || localRes.isFuzzy) && !exactService) {
+          universalTimer = window.setTimeout(function(){
+            searchOnlineMedia(clean);
+          }, 400);
+        }
+      });
+    }
+
+    if ($('universal-q-clear')) {
+      $('universal-q-clear').addEventListener('click', function(){
+        universalQuery = '';
+        clearTimeout(universalTimer);
+        universalState = {loading: false, remoteMatch: null, remoteDidYouMean: null, remoteChecked: false};
+        if ($('universal-q')) {
+          $('universal-q').value = '';
+          $('universal-q').focus();
+        }
+        renderUniversalSearch();
+      });
+    }
+
+    if ($('q')) {
+      $('q').addEventListener('input', function(e){
+        query = e.target.value;
+        renderPerfiles(true);
+      });
+    }
+
+    if ($('q-clear')) {
+      $('q-clear').addEventListener('click', function(){
+        query = '';
+        if ($('q')) {
+          $('q').value = '';
+          $('q').focus();
+        }
+        renderPerfiles(true);
+      });
+    }
+
+    if ($('planes-prev-btn')) {
+      $('planes-prev-btn').addEventListener('click', function(){
+        var track = $('planes-carousel-track');
+        if (!track) return;
+        var card = track.querySelector('.plane-carousel-card');
+        var step = card ? (card.offsetWidth + 12) : 280;
+        track.scrollBy({left: -step, behavior: 'smooth'});
+      });
+    }
+
+    if ($('planes-next-btn')) {
+      $('planes-next-btn').addEventListener('click', function(){
+        var track = $('planes-carousel-track');
+        if (!track) return;
+        var card = track.querySelector('.plane-carousel-card');
+        var step = card ? (card.offsetWidth + 12) : 280;
+        track.scrollBy({left: step, behavior: 'smooth'});
+      });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.h-scroll-track, .apple-seg-bar'), function(el){
+      bindDirectionalCarouselGesture(el);
+    });
+
+    if ($('rev-prev')) $('rev-prev').addEventListener('click', function(){ showReview(socialIndex - 1); });
+    if ($('rev-next')) $('rev-next').addEventListener('click', function(){ showReview(socialIndex + 1); });
+
+    window.addEventListener('resize', function(){
+      updateSegPill('filters', 'seg-pill');
+      updateDockIndicator(activeSpySection);
+      updatePlanesCarouselCounter();
+    });
+
+    if ($('opinion-form')) {
+      $('opinion-form').addEventListener('submit', function(e){
+        e.preventDefault();
+        var f = e.currentTarget;
+        var name = f.elements.nombre.value.trim();
+        var comment = f.elements.comentario.value.trim();
+        if (!name || !comment) return;
+        $('opinion-feedback').textContent = 'Gracias por compartir tu opinión.';
+        f.reset();
+      });
+    }
+
+    window.setInterval(function(){
+      showReview(socialIndex + 1);
+    }, 4800);
+  }
+
+  function boot(){
+    try {
+      bindControls();
+      initHome();
+      renderAll();
+      updateDockIndicator(activeSpySection);
+      updateScrollUI();
+    } catch (err) {
+      console.error('Error al iniciar MISAKROOS:', err);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
